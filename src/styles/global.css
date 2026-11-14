@@ -3,6 +3,10 @@
   --cream: #f5ebdd;
   --ink: #282a29;
   --amber: #f4a855;
+  --bg: var(--cream);
+  --fg: var(--ink);
+  --muted: var(--sage);
+  --logo-filter: brightness(0);
   --line: rgba(40, 42, 41, 0.22);
   --line-light: rgba(245, 235, 221, 0.28);
   --gutter: clamp(20px, 5vw, 72px);
@@ -12,6 +16,25 @@
   --body: "Source Sans 3", Arial, sans-serif;
 }
 
+/* Dark mode keeps the brand palette: charcoal ground, cream text, sage fields unchanged. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: var(--ink);
+    --fg: var(--cream);
+    --muted: #a9b5a5;
+    --logo-filter: brightness(0) invert(1);
+    --line: rgba(245, 235, 221, 0.28);
+  }
+
+  .btn:hover {
+    color: var(--cream);
+  }
+
+  .site-footer {
+    border-top: 1px solid var(--line);
+  }
+}
+
 *,
 *::before,
 *::after {
@@ -19,6 +42,7 @@
 }
 
 html {
+  color-scheme: light dark;
   -webkit-text-size-adjust: 100%;
   background: var(--ink);
   scroll-behavior: smooth;
@@ -27,8 +51,8 @@ html {
 body {
   margin: 0;
   overflow-x: clip;
-  background: var(--cream);
-  color: var(--ink);
+  background: var(--bg);
+  color: var(--fg);
   font-family: var(--body);
   font-size: clamp(17px, 1.35vw, 19px);
   line-height: 1.55;
@@ -66,7 +90,7 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--ink);
+  outline: 3px solid var(--fg);
   outline-offset: 3px;
   box-shadow: 0 0 0 6px var(--amber);
 }
@@ -117,8 +141,8 @@ a {
   padding: 0 30px;
   border: 0;
   border-radius: 28px;
-  background: var(--ink);
-  color: var(--cream);
+  background: var(--fg);
+  color: var(--bg);
   font-family: var(--body);
   font-size: 19px;
   font-weight: 600;
@@ -142,8 +166,8 @@ a {
 
 .on-cream .btn.amber:hover,
 .btn.amber.on-cream:hover {
-  background: var(--ink);
-  color: var(--cream);
+  background: var(--fg);
+  color: var(--bg);
 }
 
 .lnk {
@@ -172,7 +196,7 @@ a {
 }
 
 .muted {
-  color: var(--sage);
+  color: var(--muted);
 }
 
 .pad {
@@ -353,7 +377,7 @@ body.menu-open {
 
 .switch a {
   padding-block: 8px;
-  color: var(--sage);
+  color: var(--muted);
   text-decoration: none;
   text-decoration-color: var(--amber);
   text-decoration-thickness: 3px;
@@ -362,7 +386,7 @@ body.menu-open {
 
 .switch a:hover,
 .switch a[aria-current="page"] {
-  color: var(--ink);
+  color: var(--fg);
   text-decoration-line: underline;
 }
 
@@ -498,7 +522,7 @@ img.bowl-l {
   max-width: 118px;
   height: auto;
   max-height: 42px;
-  filter: brightness(0);
+  filter: var(--logo-filter);
 }
 
 .logos img.tall {

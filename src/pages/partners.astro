@@ -92,7 +92,7 @@ const categories = [...new Set(partners.map((p) => p.category))].map((title) => 
     max-width: 150px;
     height: auto;
     max-height: 48px;
-    filter: brightness(0);
+    filter: var(--logo-filter);
   }
 
   .partner-group .mark img.tall {

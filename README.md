@@ -32,6 +32,7 @@ Pushes to `main` trigger `.github/workflows/deploy.yml`, which builds and force-
 - The amber dot from the wordmark closes each headline (`<span class="dot">`).
 - Photos sit in circles or in shapes with one large rounded side. The dotted route line on the home page is a supporting graphic, not the path mark.
 - No eyebrow labels, numbered markers, or pill navigation.
+- Light and dark follow the visitor's device setting (`prefers-color-scheme`). Dark uses a charcoal ground with cream text; sage fields and amber accents stay the same, and partner logos turn white. Page-level colors go through `--bg`, `--fg`, `--muted`, and `--line` in `global.css`.
 
 ## Writing rules
 

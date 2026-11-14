@@ -15,7 +15,10 @@ const logo = tone === "sage" ? "/images/brand/rangeway-cream-amber.svg" : "/imag
 <header class:list={[{ sage: tone === "sage" }]}>
   <div class="wrap site-nav">
     <a class="brand" href="/" aria-label="Rangeway home">
-      <img src={logo} alt="Rangeway" width="332" height="72" />
+      <picture>
+        <source srcset="/images/brand/rangeway-cream-amber.svg" media="(prefers-color-scheme: dark)" />
+        <img src={logo} alt="Rangeway" width="332" height="72" />
+      </picture>
     </a>
     <nav aria-label="Primary">
       {navigation.map((item) => (
