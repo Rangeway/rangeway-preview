@@ -1,20 +1,12 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
+import Base from "../layouts/Base.astro";
 
 const effectiveDate = "April 21, 2026";
 ---
 
-<BaseLayout
-  title="Terms of Service · Rangeway"
-  description="The terms governing your access to and use of rangeway.co and related subdomains."
->
-  <section class="section legal">
-    <div class="container-narrow legal__body">
-      <div class="kicker">
-        <span class="kicker__index">Legal</span>
-        <span class="kicker__label">Terms</span>
-      </div>
-      <h1>Terms of Service</h1>
+<Base title="Terms of Service · Rangeway" description="The terms governing your access to and use of rangeway.co and related subdomains.">
+  <article class="wrap legal">
+      <h1>Terms of Service<span class="dot"></span></h1>
       <p class="legal__effective"><strong>Effective Date:</strong> {effectiveDate}</p>
 
       <p>
@@ -150,74 +142,5 @@ const effectiveDate = "April 21, 2026";
         San Francisco, CA 94114<br />
         <a href="mailto:legal@rangeway.co">legal@rangeway.co</a>
       </address>
-    </div>
-  </section>
-</BaseLayout>
-
-<style>
-  .legal__body {
-    font-size: 1.05rem;
-    line-height: 1.75;
-    color: var(--color-text);
-  }
-
-  .legal__body h1 {
-    margin-top: var(--space-3);
-    margin-bottom: var(--space-3);
-  }
-
-  .legal__body h2 {
-    font-size: 1.4rem;
-    margin-top: var(--space-8);
-    margin-bottom: var(--space-3);
-  }
-
-  .legal__body p,
-  .legal__body ul {
-    margin: 0 0 var(--space-5);
-    max-width: 72ch;
-  }
-
-  .legal__body ul {
-    padding-left: 1.25rem;
-  }
-
-  .legal__body ul li {
-    margin-bottom: var(--space-2);
-  }
-
-  .legal__body a {
-    color: var(--accent-on-light);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    font-weight: 500;
-  }
-
-  .legal__body a:hover {
-    opacity: 0.85;
-  }
-
-  .legal__effective {
-    color: var(--color-text-muted);
-    font-size: 0.95rem;
-    margin-top: 0;
-    margin-bottom: var(--space-7);
-  }
-
-  .legal__caps {
-    text-transform: uppercase;
-    font-size: 0.92rem;
-    letter-spacing: 0.02em;
-    line-height: 1.7;
-    color: var(--color-text-muted);
-    padding: var(--space-5);
-    background: var(--surface-alt);
-    border-radius: var(--radius-sm);
-    max-width: none;
-  }
-
-  .legal__address {
-    font-style: normal;
-    line-height: 1.7;
-  }
-</style>
+      </article>
+</Base>

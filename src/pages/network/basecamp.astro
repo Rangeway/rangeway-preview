@@ -4,33 +4,33 @@ import FormatPage from "../../components/FormatPage.astro";
 
 <FormatPage
   slug="basecamp"
-  name="Basecamp"
-  metaTitle="Basecamp · The Network"
-  metaDescription="The full-service destination. Ultra-fast charging, a staffed driver's lounge, and a staffed cafe at flagship scale."
-  heroTitle="The full-service destination."
-  heroLede="Our flagship experience, with ultra-fast charging, a staffed driver's lounge, a staffed cafe, and the people who make it all feel effortless."
-  heroImage="/images/basecamp-hero-desert.jpg"
-  heroAlt="A Basecamp at dusk with a lit lounge, charging canopy, and desert mountains behind"
-  heroCaption="Basecamp · High-traffic corridors"
-  introTitle="Hospitality at full scale."
-  introBody="Basecamp is what happens when we stop apologizing for charging stops. It is an actual destination, staffed by people who know your name before you leave, placed on corridors where the traffic earns the full experience."
-  introMuted="Everything we have learned about hospitality at flagship properties shows up here. The cafe is real, the service is real, and the comfort is real. The chargers happen to be excellent too."
-  amenitiesTitle="A staffed, hospitality-led experience."
-  amenities={[
-    { title: "Ultra-fast charging", body: "Flagship-scale capacity for the highest-traffic corridors, designed for steady throughput and peak weekends alike." },
-    { title: "Staffed driver's lounge", body: "Our most generous indoor space, with seating zones for work, for family, and for quiet." },
-    { title: "Staffed cafe", body: "A real kitchen with a real menu, local coffee, warm food, and hospitality in the room." },
-    { title: "Trailkeepers on site", body: "Hospitality staff trained to help, not just to supervise, with a difference that's felt the moment you walk in." },
-    { title: "Extended hours", body: "Built for the full arc of the day, from early mornings to late nights to long holiday weekends." },
-    { title: "Amenities for families and travelers", body: "Play corners for kids, nursing rooms, and pet-friendly patios that turn a stop into the kind our guests recommend." }
+  description="The full-service destination. Ultra-fast charging, a staffed driver's lounge, and a staffed cafe at flagship scale."
+  lede="The full-service destination. Ultra-fast charging, a staffed driver's lounge, a staffed cafe, and the people who make it feel effortless."
+  hero={{ name: "basecamp", alt: "Concept rendering of a Basecamp with a staffed lounge, cafe, and charging canopy at golden hour" }}
+  introTitle="Hospitality at full scale"
+  intro={[
+    "Basecamp is what happens when we stop apologizing for charging stops. It is a real destination, staffed by people who know your name before you leave, on corridors where the traffic earns the full experience.",
+    "Everything we learned at flagship hotels shows up here. The cafe is real, the service is real, and the comfort is real. The chargers happen to be excellent too.",
+  ]}
+  listTitle="What you'll find"
+  items={[
+    { title: "Ultra-fast charging", body: "Flagship-scale capacity for the busiest corridors, designed for steady days and peak weekends alike." },
+    { title: "A staffed driver's lounge", body: "Our most generous indoor space, with places to work, places for family, and places to be quiet." },
+    { title: "A staffed cafe", body: "A real kitchen with a real menu, local coffee, and warm food." },
+    { title: "Trailkeepers on site", body: "Hospitality staff trained to help, not just to supervise. You feel the difference when you walk in." },
+    { title: "Extended hours", body: "Built for the whole day, from early mornings to late nights and long holiday weekends." },
+    { title: "Room for families and travelers", body: "Play corners for kids, private nursing spaces, and pet-friendly patios." },
   ]}
   gallery={[
-    { src: "/images/basecamp-rosamond.jpg", alt: "Aerial view of a desert Basecamp with solar canopy, battery storage, and driver's lounge beside the highway", caption: "Basecamp · Antelope Valley" },
-    { src: "/images/basecamp-cortex.jpg", alt: "Aerial view of a Basecamp in an urban setting with charging canopy and driver's lounge", caption: "Basecamp · Urban corridor" },
-    { src: "/images/basecamp-stlouis-arch.jpg", alt: "A Basecamp at dusk in St. Louis with the Gateway Arch and observation tower in the background", caption: "Basecamp · St. Louis" }
+    { name: "basecamp-desert", alt: "A Basecamp at dusk in the desert, its lounge lit beneath a broad canopy" },
+    { name: "network", alt: "A Basecamp at dawn with a solar wood canopy and chargers" },
+    { name: "basecamp-aerial", alt: "Aerial view of a Basecamp with a solar canopy over the charging bays" },
   ]}
-  nextTitle="For the journey that should last overnight, there is Summit."
-  nextBody="Modular Lookouts, a central clubhouse, and fully off-grid solar charging, where the stop becomes the trip."
-  nextCtaText="Explore Summit"
-  nextCtaHref="/network/summit"
+  next={{
+    title: "When the trip should last the night, there is Summit",
+    text: "Modular Lookouts, a central clubhouse, and fully off-grid solar charging. At a Summit, the stop becomes the trip.",
+    href: "/network/summit",
+    image: "summit",
+    label: "Inside a Summit",
+  }}
 />

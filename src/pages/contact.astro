@@ -1,147 +1,67 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import PageHero from "../components/PageHero.astro";
+import Base from "../layouts/Base.astro";
 import ContactForm from "../components/ContactForm.astro";
-import { LINKS } from "../config";
+import { LINKS, SITE } from "../config";
 ---
 
-<BaseLayout
+<Base
   title="Contact · Rangeway"
-  description="Reach Rangeway. Questions about the network, partnerships, investors, or joining the team."
-  image="/images/basecamp-interior.jpg"
+  description="Reach Rangeway with questions about the network, partnerships, investing, press, or joining the team."
 >
-  <PageHero
-    eyebrow="Contact"
-    title="Say hello."
-    lede="Questions about the network, partnerships, investors, or joining the team. We read every note."
-    image="/images/basecamp-interior.jpg"
-    imageAlt="Warm interior of a Rangeway driver's lounge"
-    caption="driver's lounge · Basecamp"
-  />
-
-  <section class="section">
-    <div class="container">
-      <div class="kicker reveal">
-        <span class="kicker__label">Start a Conversation</span>
-      </div>
-
-      <div class="contact-layout reveal">
-        <div class="contact-form-col">
-          <h2>A real reply.</h2>
-          <p class="contact-form-col__lede">
-            Rangeway is still small enough that every note is read by a person, not routed
-            through a ticket queue. Expect a reply within two business days. Investor and
-            partnership notes usually move faster. Pick what applies from the dropdown and
-            we'll route your note to the right inbox.
-          </p>
-          <ContactForm />
-        </div>
-
-        <aside class="contact-aside">
-          <div class="contact-aside__item">
-            <p class="contact-aside__label">Press and media</p>
-            <p class="contact-aside__copy">
-              The <a href={LINKS.newsroom} target="_blank" rel="noopener">Newsroom</a>
-              has releases, media kits, and the fastest door to our comms team. For
-              time-sensitive inquiries, email
-              <a href="mailto:media@rangeway.co">media@rangeway.co</a>.
-            </p>
-          </div>
-          <div class="contact-aside__item">
-            <p class="contact-aside__label">Open roles</p>
-            <p class="contact-aside__copy">
-              Current postings live on our
-              <a href={LINKS.linkedinJobs} target="_blank" rel="noopener">LinkedIn jobs page</a>.
-              For an introduction or a role not yet listed, use the form or email
-              <a href="mailto:careers@rangeway.co">careers@rangeway.co</a> directly.
-            </p>
-          </div>
-          <div class="contact-aside__item">
-            <p class="contact-aside__label">Investors under NDA</p>
-            <p class="contact-aside__copy">
-              Pipeline, diligence, and format-level detail are shared under NDA. Select
-              "Investor" and we'll get the paperwork to you, or email
-              <a href="mailto:investors@rangeway.co">investors@rangeway.co</a> directly.
-            </p>
-          </div>
-          <div class="contact-aside__item">
-            <p class="contact-aside__label">Drivers and everything else</p>
-            <p class="contact-aside__copy">
-              Questions about the network, a specific site, or a partnership we haven't named
-              yet. Use the form and we'll route it.
-            </p>
-          </div>
-        </aside>
-      </div>
+  <section class="wrap pagehead">
+    <h1>Say hello<span class="dot"></span></h1>
+    <div class="under">
+      <p class="lead">Every note is read by a person, not routed through a ticket queue. Expect a reply within two business days.</p>
     </div>
   </section>
-</BaseLayout>
 
-<style>
-  .contact-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-    gap: var(--space-8) clamp(48px, 7vw, 120px);
-    align-items: start;
+  <section class="wrap contact split">
+    <ContactForm />
+    <ul class="rules one">
+      <li>
+        <h3>Press and media</h3>
+        <p>The <a href={LINKS.newsroom} target="_blank" rel="noopener noreferrer">Newsroom</a> has releases and media kits. For anything time-sensitive, email <a href="mailto:media@rangeway.co">media@rangeway.co</a>.</p>
+      </li>
+      <li>
+        <h3>Open roles</h3>
+        <p>Current postings are on our <a href={LINKS.linkedinJobs} target="_blank" rel="noopener noreferrer">LinkedIn jobs page</a>. For a role that is not listed yet, choose Careers in the form.</p>
+      </li>
+      <li>
+        <h3>Investors</h3>
+        <p>Approved investors can continue in the <a href={LINKS.investorPortal} target="_blank" rel="noopener noreferrer">Investors Portal</a>. To request access, choose Investor in the form or email <a href="mailto:investors@rangeway.co">investors@rangeway.co</a>.</p>
+      </li>
+      <li>
+        <h3>Partners</h3>
+        <p>Technology, construction, and energy partners can write to <a href="mailto:partners@rangeway.co">partners@rangeway.co</a>.</p>
+      </li>
+      <li>
+        <h3>Call or write</h3>
+        <p><a href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</a><br />{SITE.address.street}<br />{SITE.address.city}, {SITE.address.region} {SITE.address.postal}</p>
+      </li>
+    </ul>
+  </section>
+</Base>
+
+<style is:global>
+  .contact {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    padding-block: clamp(48px, 6vw, 88px) var(--space);
   }
 
-  .contact-form-col h2 {
-    margin-bottom: var(--space-4);
+  .contact .rules li:first-child {
+    border-top: 0;
+    padding-top: 0;
   }
 
-  .contact-form-col__lede {
-    margin: 0 0 var(--space-7);
-    color: var(--color-text-muted);
-    font-size: 1.08rem;
-    line-height: 1.7;
-    max-width: 56ch;
-  }
-
-  .contact-aside {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .contact-aside__item {
-    padding: var(--space-5) 0;
-    border-top: 1px solid var(--color-border);
-  }
-
-  .contact-aside__item:last-child {
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  .contact-aside__label {
-    font-family: var(--font-heading);
-    font-size: 0.72rem;
-    letter-spacing: var(--ls-eyebrow);
-    text-transform: uppercase;
-    color: var(--accent-on-light);
-    font-weight: 700;
-    margin: 0 0 var(--space-2);
-  }
-
-  .contact-aside__copy {
-    margin: 0;
-    font-size: 0.98rem;
-    line-height: 1.7;
-    color: var(--color-text);
-  }
-
-  .contact-aside__copy a {
-    color: var(--accent-on-light);
+  .contact .rules a {
     font-weight: 600;
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
+    text-decoration-color: var(--amber);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
   }
 
-  .contact-aside__copy a:hover {
-    opacity: 0.85;
-  }
-
-  @media (max-width: 900px) {
-    .contact-layout {
+  @media (max-width: 820px) {
+    .contact {
       grid-template-columns: 1fr;
     }
   }

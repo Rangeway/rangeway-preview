@@ -1,0 +1,85 @@
+---
+import "@fontsource/raleway/600.css";
+import "@fontsource/raleway/700.css";
+import "@fontsource/source-sans-3/400.css";
+import "@fontsource/source-sans-3/600.css";
+import "../styles/global.css";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import { SITE, LINKS } from "../config";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  /** "sage" puts the header on a sage field for pages that open on sage. */
+  header?: "cream" | "sage";
+}
+
+const {
+  title = "Rangeway · Travel farther. Stop better.",
+  description = SITE.description,
+  image = "/images/og.jpg",
+  header = "cream",
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const ogImage = new URL(image, Astro.site).toString();
+
+const orgJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: SITE.name,
+  legalName: SITE.legalName,
+  url: SITE.origin,
+  logo: `${SITE.origin}/favicon.svg`,
+  description: SITE.description,
+  email: SITE.email,
+  telephone: SITE.phone,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: SITE.address.street,
+    addressLocality: SITE.address.city,
+    addressRegion: SITE.address.region,
+    postalCode: SITE.address.postal,
+    addressCountry: SITE.address.country,
+  },
+  sameAs: [LINKS.instagram, LINKS.linkedin, LINKS.x, LINKS.newsroom, LINKS.fieldNotes],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {SITE.noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#505B4D" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Rangeway" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(orgJsonLd)} />
+    <script is:inline defer src="https://tinylytics.app/embed/9_N5xEnQSTdibXFSDoqf.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Nav tone={header} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

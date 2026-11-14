@@ -1,40 +1,22 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import PageHero from "../components/PageHero.astro";
+import Base from "../layouts/Base.astro";
+import Img from "../components/Img.astro";
 ---
 
-<BaseLayout
-  title="Off the map · Rangeway"
-  description="The page you're looking for isn't here. There are plenty of other roads worth taking."
-  bodyClass="has-hero"
->
-  <PageHero
-    eyebrow="Off the Map"
-    title="That stop isn't on the map."
-    lede="The page you're looking for moved, retired, or never existed. There are plenty of other roads worth taking."
-    image="/images/basecamp-rosamond.jpg"
-    imageAlt="A Rangeway Basecamp at dusk in the desert"
-    caption="Basecamp at dusk · The desert"
-    scrim="strong"
-  >
-    <div class="not-found__ctas">
-      <a class="btn btn-warm" href="/">
-        Back to the start
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="5" y1="12" x2="19" y2="12" />
-          <polyline points="13 6 19 12 13 18" />
-        </svg>
-      </a>
-      <a class="btn btn-ghost" href="/network">Explore the Network</a>
+<Base title="Off the map · Rangeway" description="The page you're looking for isn't here. There are plenty of other roads worth taking.">
+  <section class="wrap pagehead" style="padding-bottom: var(--space)">
+    <h1>That stop isn't on the map<span class="dot"></span></h1>
+    <div class="under">
+      <div>
+        <p class="lead">The page you're looking for moved, retired, or never existed. There are plenty of other roads worth taking.</p>
+        <p style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center">
+          <a class="btn" href="/">Back to the start</a>
+          <a class="lnk" href="/network">See the network</a>
+        </p>
+      </div>
     </div>
-  </PageHero>
-</BaseLayout>
-
-<style>
-  .not-found__ctas {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
-    margin-top: var(--space-6);
-  }
-</style>
+    <div class="pic right">
+      <Img name="basecamp-desert" eager sizes="100vw" alt="A Basecamp at dusk in the desert, its lounge lit beneath a broad canopy" />
+    </div>
+  </section>
+</Base>

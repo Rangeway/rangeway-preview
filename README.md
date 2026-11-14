@@ -1,6 +1,6 @@
 # rangeway-preview
 
-Staging mirror of the Rangeway marketing site. Astro, static, deploys to a Hostinger VPS at **https://preview.rangeway.co**.
+Staging build of the redesigned Rangeway marketing site ("The Road", November 2026). Astro, static, deploys to a Hostinger VPS at **https://preview.rangeway.co**.
 
 > Preview stays **noindexed** (`public/robots.txt` + `SITE.noindex` in `src/config.ts`). Do not open crawlers until production cutover.
 
@@ -13,17 +13,42 @@ npm run dev
 
 Opens at http://localhost:4321.
 
-## Build
+## Build and checks
 
 ```bash
 npm run build
 npm run preview
 npm run check
+npm test
 ```
 
 ## Deploy
 
 Pushes to `main` trigger `.github/workflows/deploy.yml`, which builds and force-pushes `dist/` to the **`deploy-dist`** branch. The VPS polls that branch and rsyncs into `/var/www/rangeway-preview`. See [DEPLOY.md](DEPLOY.md).
+
+## Design
+
+- Brand: Rangeway Brand Kit v1.0 (September 2026). Sage `#505B4D`, cream `#F5EBDD`, charcoal `#282A29`, amber `#F4A855`. Raleway for headings, Source Sans 3 for body.
+- The amber dot from the wordmark closes each headline (`<span class="dot">`).
+- Photos sit in circles or in shapes with one large rounded side. The dotted route line on the home page is a supporting graphic, not the path mark.
+- No eyebrow labels, numbered markers, or pill navigation.
+
+## Writing rules
+
+- No em dashes. `driver's lounge` is lowercase. "Summit", never "Rangeway Summit".
+- Rangeway is the company name, never a descriptor. Do not write "a Rangeway".
+- Waystations are automated and unstaffed. Basecamps are staffed. Guest accommodations are Lookouts.
+- Hosting on someone else's property is ChargeVia. Do not promote hosting on this site.
+
+## Structure
+
+- `src/config.ts`: site details and outbound links
+- `src/data/site.ts`: navigation, formats, team, partners
+- `src/data/images.json`: sizes for the pre-built images in `public/images`
+- `src/layouts/Base.astro`: head, fonts, header, footer
+- `src/components/`: Nav, Footer, Img, Board, Comfort, Closing, FormatPage, ContactForm, Logos
+- `src/pages/`: home, network (plus Waystation, Basecamp, Summit), our-story, partners, team, commitments, contact, privacy, terms, 404
+- `src/styles/global.css`: tokens and shared styles
 
 ## Production cutover checklist
 
@@ -37,36 +62,3 @@ Example production build:
 ```bash
 RANGEWAY_SITE_ORIGIN=https://rangeway.co RANGEWAY_NOINDEX=false npm run build
 ```
-
-## Writing rules
-
-All user-facing copy must follow the Rangeway voice:
-
-- No em dashes. No sentences starting with "And." No fragments.
-- `driver's lounge` is always lowercase.
-- No hashtags. No statistics.
-- Use "drivers," "hotel operators," "Trailkeepers," "Lookouts" (never "cabins/units/rooms").
-- "Summit" standalone, never "Rangeway Summit."
-
-## Pages
-
-- `/` home
-- `/network` network overview
-- `/network/waystation`
-- `/network/basecamp`
-- `/network/summit`
-- `/our-story`
-- `/team`
-- `/partners`
-- `/investors`
-- `/contact` and `/contact/thanks`
-- `/commitments`, `/privacy`, `/terms`
-
-## Structure
-
-- `src/layouts/BaseLayout.astro` — head, fonts, analytics, JSON-LD, global CSS
-- `src/components/` — shared UI (Nav, Footer, ContactForm, FormatCard, PathMark, ResponsiveImage)
-- `src/sections/` — composable home page sections
-- `src/styles/global.css` — design tokens and base styles
-- `src/config.ts` — site meta + external links
-- `public/images/` — static imagery (prefer optimized JPEG + sibling WebP)

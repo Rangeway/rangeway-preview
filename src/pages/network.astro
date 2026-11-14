@@ -1,222 +1,75 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import PageHero from "../components/PageHero.astro";
-import FormatCard from "../components/FormatCard.astro";
-import ComfortGuarantee from "../sections/ComfortGuarantee.astro";
+import Base from "../layouts/Base.astro";
+import Img from "../components/Img.astro";
+import Board from "../components/Board.astro";
+import Comfort from "../components/Comfort.astro";
+import Closing from "../components/Closing.astro";
 import { LINKS } from "../config";
-
-const formats = [
-  {
-    name: "Waystation",
-    tagline: "Streamlined comfort",
-    description:
-      "Ultra-fast charging paired with a climate-controlled driver's lounge, comfortable restrooms, generous seating, and high-speed Wi-Fi.",
-    image: "/images/waystation-joshua-tree.jpg",
-    imageAlt: "A Waystation nestled into the Joshua Tree landscape",
-    caption: "Waystation · Regional routes",
-    href: "/network/waystation"
-  },
-  {
-    name: "Basecamp",
-    tagline: "The full-service destination",
-    description:
-      "Ultra-fast charging, a staffed driver's lounge, and a staffed cafe. Our flagship experience on high-traffic corridors.",
-    image: "/images/basecamp-hero-desert.jpg",
-    imageAlt: "A Basecamp at dusk with a lit lounge, charging canopy, and desert mountains behind",
-    caption: "Basecamp · High-traffic corridors",
-    href: "/network/basecamp"
-  },
-  {
-    name: "Summit",
-    tagline: "Where the road meets rest",
-    description:
-      "Modular Lookouts, a central clubhouse, and fully off-grid solar charging. A hospitality-first destination where the stop becomes the journey.",
-    image: "/images/summit-1.jpg",
-    imageAlt: "A Summit Lookout framed by the desert",
-    caption: "Summit · Overnight destinations",
-    href: "/network/summit"
-  }
-];
 ---
 
-<BaseLayout
-  title="The Network · Rangeway"
-  description="Three formats for hospitality-driven EV charging, sized to the corridor: Waystation, Basecamp, and Summit."
-  image="/images/network-hero.jpg"
+<Base
+  title="The network · Rangeway"
+  description="Three kinds of Rangeway stop, sized to the road: Waystation, Basecamp, and Summit."
 >
-  <PageHero
-    eyebrow="The Network"
-    title="Three formats. One unwavering standard."
-    lede="Each Rangeway location is shaped by its corridor and community, and held to the same hospitality standard across the network."
-    image="/images/network-hero.jpg"
-    imageAlt="A Rangeway Basecamp at dawn with a solar-integrated wood canopy, ultra-fast chargers, and driver's lounge beyond"
-    caption="Basecamp at dawn · The Network"
-    scrim="strong"
-  />
-
-  <section class="section">
-    <div class="container">
-      <div class="kicker reveal">
-        <span class="kicker__label">Why Three Formats</span>
-      </div>
-      <div class="network-why reveal">
-        <blockquote class="pullquote network-why__quote">
-          Hospitality scales <em>with the road.</em>
-        </blockquote>
-        <p class="network-why__body">
-          A regional route deserves a Waystation. A high-traffic run deserves a Basecamp. A
-          weekend belongs at a Summit. The scale shifts. The standard does not.
-        </p>
-      </div>
+  <section class="wrap pagehead">
+    <h1>The network<span class="dot"></span></h1>
+    <div class="under">
+      <p class="lead">Three kinds of stop, each shaped by its road and its community, and all held to the same hospitality standard.</p>
+    </div>
+    <div class="pic">
+      <Img name="network" eager sizes="100vw" alt="A Rangeway Basecamp at dawn with a solar wood canopy, chargers, and a driver's lounge beyond" />
     </div>
   </section>
 
-  <section class="section network-planning">
-    <div class="container">
-      <div class="kicker reveal">
-        <span class="kicker__label">For Drivers</span>
-      </div>
-      <div class="network-planning__grid reveal">
-        <h2>Plan for the places that are taking shape.</h2>
-        <div class="network-planning__side">
-          <p>
-            Rangeway's first locations are in development. This page is a guide to the experience
-            we are building, not a live charging map. Project pages carry the latest public news
-            as sites move toward opening.
-          </p>
-          <div class="network-planning__links">
-            <a class="btn-link" href={LINKS.mojaveMicrosite} target="_blank" rel="noopener noreferrer">Rangeway Mojave</a>
-            <a class="btn-link" href={LINKS.stLouisPress} target="_blank" rel="noopener noreferrer">Rangeway St. Louis</a>
-            <a class="btn-link" href={LINKS.hawaiiMicrosite} target="_blank" rel="noopener noreferrer">Rangeway Hawaii</a>
-          </div>
-        </div>
-      </div>
+  <section class="wrap pad">
+    <p class="statement">A regional route deserves a Waystation. A busy corridor deserves a Basecamp. A weekend belongs at a Summit. The scale changes. The standard does not<span class="dot"></span></p>
+  </section>
+
+  <section class="sage pad">
+    <div class="wrap">
+      <h2 class="big" style="margin-bottom: clamp(40px, 5vw, 72px)">Three kinds of stop,<br />side by side<span class="dot"></span></h2>
+      <Board />
     </div>
   </section>
 
-  <section class="section network-formats">
-    <div class="container">
-      <div class="kicker reveal">
-        <span class="kicker__label">The Formats</span>
-      </div>
-      <div class="network-formats__grid">
-        {formats.map((f) => <FormatCard {...f} />)}
-      </div>
+  <Comfort />
+
+  <section class="wrap net-via">
+    <div>
+      <h2 class="mid">ChargeVia by Rangeway</h2>
+      <p class="lead">ChargeVia is our fast-charging format for existing shops, fuel stops, and hotels. We choose well-kept locations with easy access and hosts who look after their guests. Rangeway develops and manages the charging while the host keeps running its business.</p>
+      <a class="lnk" href={LINKS.chargevia} target="_blank" rel="noopener noreferrer">Visit ChargeVia.net</a>
     </div>
+    <Img name="chargevia" class="bowl-l" sizes="(max-width: 820px) 100vw, 58vw" alt="Concept rendering of a ChargeVia stop outside a cafe with outdoor seating" />
   </section>
 
-  <ComfortGuarantee />
+  <Closing />
+</Base>
 
-  <section class="section">
-    <div class="container">
-      <div class="kicker reveal">
-        <span class="kicker__label">Keep Going</span>
-      </div>
-      <div class="network-next reveal">
-        <h2>The network keeps building.</h2>
-        <div class="network-next__side">
-          <p>Follow along as new sites come online.</p>
-          <div class="network-next__ctas">
-            <a class="btn btn-outline" href={LINKS.fieldNotes} target="_blank" rel="noopener noreferrer">
-              Subscribe to Field Notes
-            </a>
-            <a class="btn btn-outline" href="/our-story">Read our story</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-</BaseLayout>
-
-<style>
-  .network-why {
+<style is:global>
+  .net-via {
     display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-    gap: var(--space-6) clamp(48px, 7vw, 120px);
-    align-items: start;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 32px clamp(32px, 5vw, 72px);
+    align-items: center;
   }
 
-  .network-why__quote {
-    max-width: 16ch;
+  .net-via h2 {
+    margin-bottom: 20px;
   }
 
-  .network-why__body {
-    margin: 0;
-    padding-top: var(--space-5);
-    border-top: 1px solid var(--color-border);
-    color: var(--color-text-muted);
-    font-size: 1.1rem;
-    line-height: 1.75;
-    max-width: 42ch;
+  .net-via .lnk {
+    margin-top: 14px;
   }
 
-  .network-formats__grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: clamp(48px, 6vw, 96px) clamp(32px, 5vw, 80px);
+  .net-via img {
+    width: calc(100% + var(--gutter));
+    max-width: none;
+    height: clamp(260px, 36vw, 520px);
   }
 
-  @media (min-width: 901px) {
-    .network-formats__grid > :global(.fmt-entry:nth-child(3)) {
-      grid-column: 1 / -1;
-      width: calc(50% - clamp(16px, 2.5vw, 40px));
-      justify-self: center;
-    }
-  }
-
-  .network-next {
-    display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-    gap: var(--space-6) clamp(48px, 7vw, 120px);
-    align-items: end;
-  }
-
-  .network-planning {
-    background: var(--surface-alt);
-  }
-
-  .network-planning__grid {
-    display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-    gap: var(--space-6) clamp(48px, 7vw, 120px);
-    align-items: start;
-  }
-
-  .network-planning__grid h2 {
-    max-width: 13ch;
-  }
-
-  .network-planning__side p {
-    margin: 0 0 var(--space-5);
-    color: var(--color-text-muted);
-    font-size: var(--fs-body-lg);
-    line-height: 1.7;
-    max-width: 46ch;
-  }
-
-  .network-planning__links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-5);
-  }
-
-  .network-next__side p {
-    margin: 0 0 var(--space-6);
-    color: var(--color-text-muted);
-    font-size: 1.1rem;
-  }
-
-  .network-next__ctas {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-4);
-  }
-
-  @media (max-width: 900px) {
-    .network-why,
-    .network-formats__grid,
-    .network-next,
-    .network-planning__grid {
+  @media (max-width: 820px) {
+    .net-via {
       grid-template-columns: 1fr;
     }
   }

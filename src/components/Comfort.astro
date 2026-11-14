@@ -1,0 +1,61 @@
+---
+import Img from "./Img.astro";
+---
+
+<section class="wrap comfort">
+  <Img name="lounge" class="bowl-r" sizes="(max-width: 820px) 100vw, 50vw" alt="A driver's lounge with tall windows facing pine forest, a stone fireplace, and soft seating" />
+  <div>
+    <h2 class="mid">The Indoor Comfort Guarantee<span class="dot"></span></h2>
+    <p class="lead">Every Waystation and Basecamp has a climate-controlled place to sit indoors. The lounge is part of the standard, not an upgrade.</p>
+    <ul>
+      <li>Comfortable restrooms</li>
+      <li>Generous seating</li>
+      <li>High-speed Wi-Fi</li>
+      <li>Warm in winter, cool in summer</li>
+    </ul>
+    <p>At a Summit, the hospitality goes further, into an overnight stay in a modular Lookout.</p>
+  </div>
+</section>
+
+<style is:global>
+  .comfort {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px clamp(40px, 6.6vw, 96px);
+    align-items: center;
+    padding-block: var(--space);
+  }
+
+  .comfort img {
+    width: calc(100% + var(--gutter));
+    max-width: none;
+    height: clamp(300px, 47vw, 680px);
+    margin-left: calc(-1 * var(--gutter));
+  }
+
+  .comfort h2 {
+    margin-bottom: 24px;
+  }
+
+  .comfort ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 40px;
+    max-width: 520px;
+    margin: 32px 0 24px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .comfort li {
+    padding-block: 14px;
+    border-top: 1px solid var(--line);
+    font-weight: 600;
+  }
+
+  @media (max-width: 820px) {
+    .comfort {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

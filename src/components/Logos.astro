@@ -1,0 +1,13 @@
+---
+import { partners } from "../data/site";
+---
+
+<ul class="logos">
+  {partners.map((p) => (
+    <li>
+      <a href={p.href} target="_blank" rel="noopener noreferrer" aria-label={`${p.name} (opens in a new tab)`}>
+        <img src={p.logo} alt={p.name} class={p.size ?? ""} loading="lazy" decoding="async" />
+      </a>
+    </li>
+  ))}
+</ul>

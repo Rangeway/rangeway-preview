@@ -1,41 +1,15 @@
 ---
-interface Props {
-  compact?: boolean;
-  /** Prefill the interest select (must match an option label). */
-  defaultInterest?: string;
-  /** Subject line for Formsubmit. */
-  subject?: string;
-}
-
-const {
-  compact = false,
-  defaultInterest = "",
-  subject = "New Rangeway Website Inquiry"
-} = Astro.props;
-
-const thanksUrl = new URL("/contact/thanks/", Astro.site).toString();
+import { SITE } from "../config";
 ---
 
-<form
-  class:list={["contact-form", { "contact-form--compact": compact }]}
-  action="https://formsubmit.co/hello@rangeway.co"
-  method="POST"
-  data-contact-form
->
-  <input type="hidden" name="_subject" value={subject} />
+<form class="contact-form" action="https://formsubmit.co/hello@rangeway.co" method="POST">
+  <input type="hidden" name="_subject" value="New Rangeway website inquiry" />
   <input type="hidden" name="_template" value="table" />
-  <input type="hidden" name="_captcha" value="true" />
-  <input type="hidden" name="_next" value={thanksUrl} />
-  <input
-    type="text"
-    name="_honey"
-    class="contact-form__honey"
-    tabindex="-1"
-    autocomplete="off"
-    aria-hidden="true"
-  />
+  <input type="hidden" name="_captcha" value="false" />
+  <input type="hidden" name="_next" value={`${SITE.origin}/contact/thanks`} />
+  <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
-  <div class="contact-form__row">
+  <div class="row">
     <label>
       <span>Name</span>
       <input type="text" name="name" required autocomplete="name" />
@@ -47,172 +21,73 @@ const thanksUrl = new URL("/contact/thanks/", Astro.site).toString();
   </div>
 
   <label>
-    <span>Interest</span>
+    <span>What is this about?</span>
     <select name="interest" required>
-      <option value="" selected={!defaultInterest}>Select one</option>
-      {["EV Driver", "Potential Partner", "Investor", "Careers", "Media", "Other"].map((opt) => (
-        <option value={opt} selected={defaultInterest === opt}>{opt}</option>
-      ))}
+      <option value="">Select one</option>
+      <option>EV driver</option>
+      <option>Potential partner</option>
+      <option>Investor</option>
+      <option>Careers</option>
+      <option>Media</option>
+      <option>Other</option>
     </select>
   </label>
 
   <label>
     <span>Message</span>
-    <textarea
-      name="message"
-      rows={5}
-      required
-    ></textarea>
+    <textarea name="message" rows="6" required></textarea>
   </label>
 
-  <div class="contact-form__actions">
-    <button type="submit" class="btn btn-warm" data-submit>
-      <span data-submit-label>Send message</span>
-    </button>
-    <p class="contact-form__status" data-status hidden aria-live="polite"></p>
-  </div>
+  <button type="submit" class="btn amber on-cream">Send message</button>
 </form>
 
-<style>
+<style is:global>
   .contact-form {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-6);
-    width: 100%;
-    max-width: 600px;
+    display: grid;
+    gap: 22px;
   }
 
-  .contact-form__row {
+  .contact-form .row {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: var(--space-6);
+    gap: 22px;
   }
 
   .contact-form label {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    font-family: var(--font-heading);
-    font-size: 0.72rem;
-    letter-spacing: var(--ls-eyebrow);
-    text-transform: uppercase;
-    font-weight: 700;
-    color: var(--color-text-muted);
+    display: grid;
+    gap: 8px;
+    font-weight: 600;
   }
 
   .contact-form input,
   .contact-form select,
   .contact-form textarea {
-    font-family: var(--font-body);
-    font-size: 1.05rem;
-    padding: 10px 2px 12px;
-    border: 0;
-    border-bottom: 1px solid var(--color-border-strong);
-    border-radius: 0;
-    background: transparent;
-    color: var(--color-text);
     width: 100%;
-    transition: border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
-    text-transform: none;
-    letter-spacing: 0;
-    font-weight: 400;
-  }
-
-  .contact-form input::placeholder,
-  .contact-form textarea::placeholder {
-    color: var(--color-text-muted);
-    opacity: 0.6;
-  }
-
-  .contact-form input:focus,
-  .contact-form select:focus,
-  .contact-form textarea:focus {
-    outline: 2px solid var(--accent-on-light);
-    outline-offset: 4px;
-    border-bottom-color: var(--accent-on-light);
-    box-shadow: 0 1px 0 0 var(--accent-on-light);
+    min-height: 56px;
+    padding: 14px 18px;
+    border: 1.5px solid var(--ink);
+    border-radius: 14px;
+    background: transparent;
+    color: var(--ink);
+    font: 400 19px var(--body);
   }
 
   .contact-form textarea {
     resize: vertical;
-    min-height: 120px;
   }
 
-  .contact-form__actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-4);
-    margin-top: var(--space-2);
-  }
-
-  .contact-form__status {
-    margin: 0;
-    font-size: 0.95rem;
-    color: var(--color-text-muted);
-  }
-
-  .contact-form.is-sending .contact-form__status {
-    color: var(--accent-on-light);
-  }
-
-  .contact-form__honey {
+  .contact-form .honey {
     position: absolute;
-    left: -10000px;
-    width: 1px;
-    height: 1px;
-    opacity: 0;
-    pointer-events: none;
+    left: -9999px;
+  }
+
+  .contact-form .btn {
+    justify-self: start;
   }
 
   @media (max-width: 560px) {
-    .contact-form__row {
+    .contact-form .row {
       grid-template-columns: 1fr;
     }
   }
 </style>
-
-<script>
-  document.querySelectorAll<HTMLFormElement>("[data-contact-form]").forEach((form) => {
-    const submit = form.querySelector<HTMLButtonElement>("[data-submit]");
-    const label = form.querySelector<HTMLElement>("[data-submit-label]");
-    const status = form.querySelector<HTMLElement>("[data-status]");
-    const idleLabel = label?.textContent ?? "Send message";
-    let submissionTimeout: number | undefined;
-
-    const resetSubmission = () => {
-      if (submissionTimeout) window.clearTimeout(submissionTimeout);
-      submissionTimeout = undefined;
-      form.classList.remove("is-sending");
-      if (submit) submit.disabled = false;
-      if (label) label.textContent = idleLabel;
-    };
-
-    form.addEventListener("submit", () => {
-      form.classList.add("is-sending");
-      if (submit) submit.disabled = true;
-      if (label) label.textContent = "Sending…";
-      if (status) {
-        status.hidden = false;
-        status.textContent = "Routing your note. You will land on a confirmation page next.";
-      }
-      submissionTimeout = window.setTimeout(() => {
-        resetSubmission();
-        if (status) {
-          status.hidden = false;
-          status.textContent = "We could not confirm delivery. Check your connection and try again.";
-        }
-      }, 12000);
-    });
-
-    window.addEventListener("pageshow", () => {
-      resetSubmission();
-      if (status) {
-        status.hidden = true;
-        status.textContent = "";
-      }
-    });
-
-    window.addEventListener("pagehide", resetSubmission);
-  });
-</script>

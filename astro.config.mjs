@@ -18,8 +18,6 @@ export default defineConfig({
   ],
   redirects: {
     '/summit': '/network/summit',
-    '/mojave': 'https://mojave.rangeway.co',
-    '/hawaii': 'https://hawaii.rangeway.co',
     '/host': 'https://chargevia.net'
   }
 });

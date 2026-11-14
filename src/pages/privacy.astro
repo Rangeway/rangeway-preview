@@ -1,20 +1,12 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
+import Base from "../layouts/Base.astro";
 
 const effectiveDate = "April 21, 2026";
 ---
 
-<BaseLayout
-  title="Privacy Policy · Rangeway"
-  description="What personal information Rangeway collects, how we use it, and your rights regarding that information."
->
-  <section class="section legal">
-    <div class="container-narrow legal__body">
-      <div class="kicker">
-        <span class="kicker__index">Legal</span>
-        <span class="kicker__label">Privacy</span>
-      </div>
-      <h1>Privacy Policy</h1>
+<Base title="Privacy Policy · Rangeway" description="What personal information Rangeway collects, how we use it, and your rights regarding that information.">
+  <article class="wrap legal">
+      <h1>Privacy Policy<span class="dot"></span></h1>
       <p class="legal__effective"><strong>Effective Date:</strong> {effectiveDate}</p>
 
       <p>
@@ -85,14 +77,10 @@ const effectiveDate = "April 21, 2026";
       <h2>3. Third-Party Service Providers</h2>
       <p>We use the following third-party services to operate the Site:</p>
       <ul>
+        <li><strong>GitHub Pages:</strong> Hosts the Site.</li>
         <li>
-          <strong>Self-hosted infrastructure:</strong> The Site is served from Rangeway-operated
-          servers (currently a VPS with Nginx). Static assets are published via our continuous
-          deployment pipeline.
-        </li>
-        <li>
-          <strong>Formsubmit.co:</strong> Processes contact form submissions (including a spam
-          check) and routes them to our internal email inbox.
+          <strong>Formsubmit.co:</strong> Processes contact form submissions and routes them
+          to our internal email inbox.
         </li>
         <li>
           <strong>Buttondown:</strong> Operates our Field Notes newsletter. Subscriber email
@@ -236,62 +224,5 @@ const effectiveDate = "April 21, 2026";
         users through the Site. Your continued use of the Site after changes become effective
         constitutes your acceptance of the revised Privacy Policy.
       </p>
-    </div>
-  </section>
-</BaseLayout>
-
-<style>
-  .legal__body {
-    font-size: 1.05rem;
-    line-height: 1.75;
-    color: var(--color-text);
-  }
-
-  .legal__body h1 {
-    margin-top: var(--space-3);
-    margin-bottom: var(--space-3);
-  }
-
-  .legal__body h2 {
-    font-size: 1.4rem;
-    margin-top: var(--space-8);
-    margin-bottom: var(--space-3);
-  }
-
-  .legal__body p,
-  .legal__body ul {
-    margin: 0 0 var(--space-5);
-    max-width: 72ch;
-  }
-
-  .legal__body ul {
-    padding-left: 1.25rem;
-  }
-
-  .legal__body ul li {
-    margin-bottom: var(--space-2);
-  }
-
-  .legal__body a {
-    color: var(--accent-on-light);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    font-weight: 500;
-  }
-
-  .legal__body a:hover {
-    opacity: 0.85;
-  }
-
-  .legal__effective {
-    color: var(--color-text-muted);
-    font-size: 0.95rem;
-    margin-top: 0;
-    margin-bottom: var(--space-7);
-  }
-
-  .legal__address {
-    font-style: normal;
-    line-height: 1.7;
-  }
-</style>
+      </article>
+</Base>

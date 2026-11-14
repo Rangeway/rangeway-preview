@@ -4,33 +4,33 @@ import FormatPage from "../../components/FormatPage.astro";
 
 <FormatPage
   slug="waystation"
-  name="Waystation"
-  metaTitle="Waystation · The Network"
-  metaDescription="Streamlined comfort. Ultra-fast charging paired with a climate-controlled driver's lounge at the heart of the network."
-  heroTitle="Streamlined comfort."
-  heroLede="Ultra-fast charging paired with a climate-controlled driver's lounge at the heart of the network, built for the longest stops."
-  heroImage="/images/waystation-joshua-tree.jpg"
-  heroAlt="A Waystation at Joshua Tree at dusk"
-  heroCaption="Waystation · Joshua Tree, California"
-  introTitle="Where the network finds its rhythm."
-  introBody="The Waystation is Rangeway at steady state. A location that can hold a regional route on its own, with enough capacity for a busy afternoon and enough comfort for the longest stops."
-  introMuted="Every Waystation honors the Indoor Comfort Guarantee, with a climate-controlled driver's lounge, comfortable restrooms, and high-speed Wi-Fi as the baseline of the experience."
-  amenitiesTitle="The full driver's lounge experience."
-  amenities={[
+  description="Streamlined comfort. An automated, unstaffed stop with ultra-fast charging and a climate-controlled driver's lounge."
+  lede="Streamlined comfort. Ultra-fast charging beside a climate-controlled driver's lounge, built for regional routes and long drives."
+  hero={{ name: "hero", alt: "A Waystation at dusk with mountains beyond, a glowing driver's lounge, and a timber solar canopy" }}
+  introTitle="Where the network finds its rhythm"
+  intro={[
+    "The Waystation is Rangeway at steady state. It is an automated, unstaffed stop that can hold a regional route on its own, with enough capacity for a busy afternoon and enough comfort for a long break.",
+    "Every Waystation honors the Indoor Comfort Guarantee. A climate-controlled driver's lounge, comfortable restrooms, and high-speed Wi-Fi are the baseline, not extras.",
+  ]}
+  listTitle="What you'll find"
+  items={[
     { title: "Ultra-fast charging", body: "A sensible array for regional and interstate routes, sized to keep a steady flow without ever feeling industrial." },
-    { title: "Climate-controlled driver's lounge", body: "Comfortable, considered space that's warm in winter, cool in summer, and welcoming year-round." },
-    { title: "Comfortable restrooms", body: "Clean, well-lit, and well-stocked, the kind you'd find at a good hotel lobby." },
-    { title: "Comfortable seating", body: "Soft chairs, work-friendly surfaces, and thoughtful lighting that make it a place to actually settle in." },
+    { title: "A climate-controlled driver's lounge", body: "A considered space that is warm in winter, cool in summer, and welcoming all year." },
+    { title: "Comfortable restrooms", body: "Clean, well lit, and well stocked, the kind you would find off a good hotel lobby." },
+    { title: "Comfortable seating", body: "Soft chairs, surfaces you can work at, and lighting that makes it a place to settle in." },
     { title: "High-speed Wi-Fi", body: "Reliable enough to take a meeting on, and open to every driver." },
-    { title: "Local coffee, snacks, and provisions", body: "A curated pantry of local goods, with the kind of small details that turn a stop into a moment." }
+    { title: "Local coffee, snacks, and provisions", body: "A small pantry of local goods, chosen with the care that turns a stop into a good memory." },
   ]}
   gallery={[
-    { src: "/images/waystation-hawaii.jpg", alt: "Waystation on the Hawaiian coast", caption: "Waystation on the coast" },
-    { src: "/images/waystation-shasta.jpg", alt: "Waystation near Mount Shasta", caption: "Waystation near Mount Shasta", position: "center 100%" },
-    { src: "/images/basecamp-interior.jpg", alt: "Warm driver's lounge interior", caption: "driver's lounge interior" }
+    { name: "waystation", alt: "Concept rendering of a Waystation beside the coast, with covered charging and a small lounge" },
+    { name: "lounge", alt: "A warm driver's lounge interior with a stone fireplace" },
+    { name: "hero-tall", alt: "A Waystation canopy and lounge glowing at dusk" },
   ]}
-  nextTitle="On the highest-traffic runs, a Basecamp takes over."
-  nextBody="More charging, more space, and a fully staffed experience that becomes the flagship of the network."
-  nextCtaText="Explore the Basecamp"
-  nextCtaHref="/network/basecamp"
+  next={{
+    title: "On the busiest roads, a Basecamp takes over",
+    text: "More charging, more space, and a fully staffed experience. Basecamp is the flagship of the network.",
+    href: "/network/basecamp",
+    image: "basecamp",
+    label: "Inside a Basecamp",
+  }}
 />

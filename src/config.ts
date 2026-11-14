@@ -1,36 +1,36 @@
 /**
- * Site-wide configuration.
+ * Site-wide configuration. The crawler policy comes from site.config.mjs so the
+ * robots file and the meta tag change together at production cutover.
  */
-import { SITE_NOINDEX } from "../site.config.mjs";
+import { SITE_NOINDEX, SITE_ORIGIN } from "../site.config.mjs";
 
 export const SITE = {
   name: "Rangeway",
   legalName: "Rangeway Energy, Inc.",
-  tagline: "Travel farther, stop better.",
+  tagline: "Travel farther. Stop better.",
   description:
-    "America's first hospitality-driven EV charging network. Designed around drivers, with the stop as the product.",
+    "Rangeway is EV charging run by hospitality people. You plug in, come inside, and find a place worth the time you spend there.",
+  origin: SITE_ORIGIN,
   email: "hello@rangeway.co",
-  phone: "+16504206300",
-  phoneDisplay: "(650) 420-6300",
+  phone: "+16502002423",
+  phoneDisplay: "(650) 200-2423",
   address: {
     street: "2661 Market Street, STE 85787",
     city: "San Francisco",
     region: "CA",
     postal: "94114",
-    country: "US"
+    country: "US",
   },
-  noindex: SITE_NOINDEX
+  noindex: SITE_NOINDEX,
 };
 
 export const LINKS = {
-  mojaveMicrosite: "https://mojave.rangeway.co",
-  stLouisPress: "https://newsroom.rangeway.co/press/luke-schuette-louteq/",
-  hawaiiMicrosite: "https://hawaii.rangeway.co",
+  chargevia: "https://chargevia.net/",
   fieldNotes: "https://fieldnotes.rangeway.co",
   newsroom: "https://newsroom.rangeway.co",
-  investorHub: "https://investors.rangeway.co",
+  investorPortal: "https://investors.rangeway.co",
   linkedinJobs: "https://www.linkedin.com/company/rangewayenergy/jobs/",
   instagram: "https://instagram.com/RangewayEV",
   linkedin: "https://www.linkedin.com/company/rangewayenergy",
-  x: "https://x.com/RangewayEV"
-};
+  x: "https://x.com/RangewayEV",
+} as const;
