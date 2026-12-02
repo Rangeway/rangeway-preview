@@ -2,7 +2,7 @@ import { LINKS } from "../config";
 
 export const navigation = [
   { label: "Network", href: "/network" },
-  { label: "Our story", href: "/our-story" },
+  { label: "Our Story", href: "/our-story" },
   { label: "Partners", href: "/partners" },
   { label: "Company", href: "/team" },
   { label: "Field Notes", href: LINKS.fieldNotes, external: true },
