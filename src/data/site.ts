@@ -5,7 +5,7 @@ export const navigation = [
   { label: "Our Story", href: "/our-story" },
   { label: "Partners", href: "/partners" },
   { label: "Company", href: "/team" },
-  { label: "Field Notes", href: LINKS.fieldNotes, external: true },
+  { label: "Newsroom", href: LINKS.newsroom, external: true },
   { label: "Contact", href: "/contact" },
 ];
 
