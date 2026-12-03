@@ -45,7 +45,8 @@ body{margin:0}
 .D .ht{position:absolute;left:64px;bottom:104px;z-index:1;color:#F5EBDD;max-width:640px}
 .D .ht h1{font-size:60px}
 .D .hero.nb .ht{bottom:76px;max-width:none}
-.D .hero.nb .ht h1{font-size:clamp(60px,6.12vw,88px);line-height:1.04;letter-spacing:-.025em}
+.D .hero.nb .ht h1{font-size:clamp(60px,6.12vw,60px);font-weight:700;line-height:1.08;letter-spacing:-.032em}
+.D .hero.nb .ht p{max-width:34em;text-wrap:balance}
 .D .hero.nb:after{background:linear-gradient(to top,rgb(40 42 41/.86),rgb(40 42 41/.5) 38%,rgb(40 42 41/0) 74%)}
 .D .hero.nb img{object-position:50% 100%}
 .D .bar.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:600px;margin-top:-38px}
@@ -229,7 +230,7 @@ body{margin:0}
 .D .bar.two{grid-template-columns:minmax(0,1fr);margin-top:12px}
 .D .bar.two a{min-height:60px;padding:0 22px}
 .D .bar.two .go{align-items:stretch}
-.D .hero.nb .ht h1{font-size:min(44px,11.3vw)}
+.D .hero.nb .ht h1{font-size:min(44px,11.3vw);font-weight:600;letter-spacing:-.025em}
 .D .hero.nb .ht p{font-size:17px;margin-top:12px}
 .D .hero.nb img{object-position:54% 100%}
 .D .ht h1{font-size:40px}
