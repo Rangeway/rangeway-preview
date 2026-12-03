@@ -6,18 +6,18 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
 ---
 
 <footer class="ft">
-  <div class="w">
-    <div class="fg">
-      <div class="fb">
-        <a class="logo" href="/" aria-label="Rangeway home"><img src="/images/brand/rangeway-cream-amber.svg" alt="Rangeway" width="332" height="72" style="object-fit:contain" loading="lazy" /></a>
-        <p class="fs">{SITE.tagline}</p>
-        <address>
-          {SITE.address.street}<br />
-          {SITE.address.city}, {SITE.address.region} {SITE.address.postal}<br />
-          <a href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</a><br />
-          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-        </address>
-      </div>
+  <div class="say"><p>Travel farther.</p><p>Stop <em>better.</em></p></div>
+  <div class="bd">
+    <div>
+      <a class="logo" href="/" aria-label="Rangeway home"><img src="/images/brand/rangeway-cream-amber.svg" alt="Rangeway" width="332" height="72" style="object-fit:contain;object-position:left center" loading="lazy" /></a>
+      <address>
+        {SITE.address.street}<br />
+        {SITE.address.city}, {SITE.address.region} {SITE.address.postal}<br />
+        <a href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</a><br />
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      </address>
+    </div>
+    <div class="cols">
       <nav aria-label="Explore">
         <h3>Explore</h3>
         <a href="/network">Network</a>
@@ -34,15 +34,16 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
       </nav>
       <nav aria-label="Follow">
         <h3>Follow</h3>
+        <a href={LINKS.bluesky} {...ext}>Bluesky</a>
         <a href={LINKS.instagram} {...ext}>Instagram</a>
         <a href={LINKS.linkedin} {...ext}>LinkedIn</a>
         <a href={LINKS.x} {...ext}>X</a>
       </nav>
     </div>
-    <div class="fine">
-      <span>© {year} {SITE.legalName}</span>
-      <span><a href="/privacy">Privacy</a><a href="/terms">Terms</a></span>
-    </div>
-    <p class="cnote">Site images are concept renderings.</p>
   </div>
+  <div class="fine">
+    <span>© {year} {SITE.legalName}</span>
+    <span><a href="/privacy">Privacy</a><a href="/terms">Terms</a></span>
+  </div>
+  <p class="cnote">Site images are concept renderings.</p>
 </footer>

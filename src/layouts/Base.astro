@@ -41,7 +41,7 @@ const orgJsonLd = {
     postalCode: SITE.address.postal,
     addressCountry: SITE.address.country,
   },
-  sameAs: [LINKS.instagram, LINKS.linkedin, LINKS.x, LINKS.newsroom, LINKS.fieldNotes],
+  sameAs: [LINKS.bluesky, LINKS.instagram, LINKS.linkedin, LINKS.x, LINKS.newsroom, LINKS.fieldNotes],
 };
 ---
 
@@ -56,8 +56,7 @@ const orgJsonLd = {
     <link rel="canonical" href={canonical} />
     {SITE.noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#F5EBDD" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#232524" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#282A29" />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
@@ -75,7 +74,7 @@ const orgJsonLd = {
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <div class="pg D">
+    <div class="pg E">
       <Header />
       <main id="main">
         <slot />
