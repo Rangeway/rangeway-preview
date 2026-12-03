@@ -17,7 +17,7 @@ test("every page of the site exists", () => {
   const pages = [
     "index", "network", "network/trailhead", "network/waystation", "network/basecamp",
     "our-story", "partners", "commitments", "contact", "contact/thanks",
-    "privacy", "terms", "404",
+    "privacy", "terms", "404", "locations", "location",
   ];
   for (const page of pages) assert.ok(existsSync(path.join(root, "src/pages", `${page}.astro`)), page);
 });

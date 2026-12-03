@@ -17,10 +17,14 @@
     "@fontsource/raleway": "^5.2.8",
     "@fontsource/source-sans-3": "^5.2.9",
     "astro": "^7.4.2",
+    "graphql": "^16.15.0",
+    "graphql-ws": "^6.4.3",
+    "mapbox-gl": "^3.36.1",
     "sharp": "^0.35.5"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.8",
+    "@types/geojson": "^7946.0.16",
     "typescript": "^5.6.3"
   },
   "overrides": {
