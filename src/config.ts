@@ -9,7 +9,7 @@ export const SITE = {
   legalName: "Rangeway Energy, Inc.",
   tagline: "Travel farther. Stop better.",
   description:
-    "Rangeway is EV charging run by hospitality people. You plug in, come inside, and find a place worth the time you spend there.",
+    "America's first hospitality-driven EV charging network. Designed by hospitality operators, with the stop as the product.",
   origin: SITE_ORIGIN,
   email: "hello@rangeway.co",
   phone: "+16502002423",
@@ -25,7 +25,6 @@ export const SITE = {
 };
 
 export const LINKS = {
-  chargevia: "https://chargevia.net/",
   fieldNotes: "https://fieldnotes.rangeway.co",
   newsroom: "https://newsroom.rangeway.co",
   investorPortal: "https://investors.rangeway.co",

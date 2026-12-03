@@ -15,8 +15,8 @@ const read = (file) => readFileSync(file, "utf8");
 
 test("every page of the site exists", () => {
   const pages = [
-    "index", "network", "network/waystation", "network/basecamp", "network/summit",
-    "our-story", "partners", "team", "commitments", "contact", "contact/thanks",
+    "index", "network", "network/trailhead", "network/waystation", "network/basecamp",
+    "our-story", "partners", "commitments", "contact", "contact/thanks",
     "privacy", "terms", "404",
   ];
   for (const page of pages) assert.ok(existsSync(path.join(root, "src/pages", `${page}.astro`)), page);
@@ -35,7 +35,8 @@ test("copy follows the brand voice rules", () => {
 test("retired material stays out", () => {
   for (const file of sources) {
     const text = read(file);
-    assert.doesNotMatch(text, /Trailhead/, `${file} mentions Trailhead`);
+    assert.doesNotMatch(text, /Summit/, `${file} mentions the retired Summit format`);
+    assert.doesNotMatch(text, /ChargeVia/, `${file} mentions ChargeVia, which is now Trailhead`);
     assert.doesNotMatch(text, /Reichgelt/, `${file} mentions a retired team member`);
   }
 });

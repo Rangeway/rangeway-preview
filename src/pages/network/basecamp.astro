@@ -1,36 +1,12 @@
 ---
-import FormatPage from "../../components/FormatPage.astro";
+import Base from "../../layouts/Base.astro";
 ---
 
-<FormatPage
-  slug="basecamp"
-  description="The full-service destination. Ultra-fast charging, a staffed driver's lounge, and a staffed cafe at flagship scale."
-  lede="The full-service destination. Ultra-fast charging, a staffed driver's lounge, a staffed cafe, and the people who make it feel effortless."
-  hero={{ name: "basecamp", alt: "Concept rendering of a Basecamp with a staffed lounge, cafe, and charging canopy at golden hour" }}
-  introTitle="Hospitality at full scale"
-  intro={[
-    "Basecamp is what happens when we stop apologizing for charging stops. It is a real destination, staffed by people who know your name before you leave, on corridors where the traffic earns the full experience.",
-    "Everything we learned at flagship hotels shows up here. The cafe is real, the service is real, and the comfort is real. The chargers happen to be excellent too.",
-  ]}
-  listTitle="What you'll find"
-  items={[
-    { title: "Ultra-fast charging", body: "Flagship-scale capacity for the busiest corridors, designed for steady days and peak weekends alike." },
-    { title: "A staffed driver's lounge", body: "Our most generous indoor space, with places to work, places for family, and places to be quiet." },
-    { title: "A staffed cafe", body: "A real kitchen with a real menu, local coffee, and warm food." },
-    { title: "Trailkeepers on site", body: "Hospitality staff trained to help, not just to supervise. You feel the difference when you walk in." },
-    { title: "Extended hours", body: "Built for the whole day, from early mornings to late nights and long holiday weekends." },
-    { title: "Room for families and travelers", body: "Play corners for kids, private nursing spaces, and pet-friendly patios." },
-  ]}
-  gallery={[
-    { name: "basecamp-desert", alt: "A Basecamp at dusk in the desert, its lounge lit beneath a broad canopy" },
-    { name: "network", alt: "A Basecamp at dawn with a solar wood canopy and chargers" },
-    { name: "basecamp-aerial", alt: "Aerial view of a Basecamp with a solar canopy over the charging bays" },
-  ]}
-  next={{
-    title: "When the trip should last the night, there is Summit",
-    text: "Modular Lookouts, a central clubhouse, and fully off-grid solar charging. At a Summit, the stop becomes the trip.",
-    href: "/network/summit",
-    image: "summit",
-    label: "Inside a Summit",
-  }}
-/>
+<Base title="Basecamp · The Network" description="The full-service destination. Ultra-fast charging, a staffed driver's lounge, and a staffed cafe at flagship scale." image="/images/photos/basecamp-patio-1800.webp">
+<section><div class="hero dk"><img src="/images/photos/basecamp-patio-1800.webp" srcset="/images/photos/basecamp-patio-900.webp 900w, /images/photos/basecamp-patio-1800.webp 1800w" sizes="100vw" width="1800" height="1195" loading="eager" fetchpriority="high" decoding="async" alt="Guests on a Basecamp cafe patio beside the charging canopy at golden hour" style="object-position:50% 40%">
+<div class="ht in"><h1>The full-service destination.</h1><p>Our flagship experience, with ultra-fast charging, a staffed driver's lounge, a staffed cafe, and the people who make it all feel effortless.</p></div></div><nav class="bar three" aria-label="Formats"><a href="/network/trailhead"><b>Trailhead<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></b><span>The stop that always works</span></a><a href="/network/waystation"><b>Waystation<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></b><span>Streamlined comfort</span></a><a class="cur" aria-current="page" href="/network/basecamp"><b>Basecamp<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></b><span>The full-service destination</span></a></nav></section>
+<section class="sec"><div class="w"><article class="r"><figure><img src="/images/photos/lounge-1800.webp" srcset="/images/photos/lounge-900.webp 900w, /images/photos/lounge-1800.webp 1800w" sizes="(max-width: 760px) 100vw, 60vw" width="1800" height="1195" loading="lazy" decoding="async" alt="Guests reading, working and looking out at the pines in a Basecamp driver's lounge"></figure><div><h2>Hospitality at full scale.</h2><p>Basecamps are what happens when we stop apologizing for charging stops. They are actual destinations, staffed by people who know your name before you leave, placed on corridors where the traffic earns the full experience.</p><p class="mut">Everything we have learned about hospitality at flagship properties shows up here. The cafe is real, the service is real, and the comfort is real. The chargers happen to be excellent too.</p></div></article></div></section>
+<section class="sec"><div class="w"><div class="ctr"><h2>A staffed, hospitality-led experience.</h2></div><div class="c3 six"><div><h3>Ultra-fast charging</h3><p class="mut">Flagship-scale capacity for the highest-traffic corridors, designed for steady throughput and peak weekends alike.</p></div><div><h3>Staffed driver's lounge</h3><p class="mut">Our most generous indoor space, with seating zones for work, for family, and for quiet.</p></div><div><h3>Staffed cafe</h3><p class="mut">A real kitchen with a real menu, local coffee, warm food, and hospitality throughout.</p></div><div><h3>Trailkeepers on site</h3><p class="mut">Hospitality staff trained to help, not just to supervise, with a difference that's felt the moment you walk in.</p></div><div><h3>Extended hours</h3><p class="mut">Built for the full arc of the day, from early mornings to late nights to long holiday weekends.</p></div><div><h3>Amenities for families and travelers</h3><p class="mut">Play corners for kids, private nursing spaces, and pet-friendly patios that turn a stop into the kind our guests recommend.</p></div></div>
+<figure class="wide"><img src="/images/photos/basecamp-day-1800.webp" srcset="/images/photos/basecamp-day-900.webp 900w, /images/photos/basecamp-day-1800.webp 1800w" sizes="100vw" width="1800" height="1195" loading="lazy" decoding="async" alt="A Basecamp by day: a driver steps out of her charging SUV under the timber solar canopy" style="object-position:50% 80%"></figure></div></section>
+<section class="close"><h2>Let's make the next stop better.</h2><a class="sm" href="/contact">Get in touch</a></section>
+</Base>

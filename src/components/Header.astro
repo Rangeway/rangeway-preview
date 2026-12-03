@@ -1,0 +1,73 @@
+---
+import { LINKS } from "../config";
+
+const nav = [
+  { label: "Network", href: "/network" },
+  { label: "Our Story", href: "/our-story" },
+  { label: "Partners", href: "/partners" },
+  { label: "Newsroom", href: LINKS.newsroom, external: true },
+  { label: "Contact", href: "/contact" },
+];
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);
+const ext = { target: "_blank", rel: "noopener noreferrer" };
+---
+
+<header class="top">
+  <a class="logo" href="/" aria-label="Rangeway home">
+    <picture>
+      <source srcset="/images/brand/rangeway-cream-amber.svg" media="(prefers-color-scheme: dark)" />
+      <img src="/images/brand/rangeway-charcoal-amber.svg" alt="Rangeway" width="332" height="72" style="object-fit:contain" />
+    </picture>
+  </a>
+  <nav aria-label="Primary">
+    {nav.map((item) => (
+      <a href={item.href} aria-current={!item.external && isCurrent(item.href) ? "page" : undefined} {...(item.external ? ext : {})}>{item.label}</a>
+    ))}
+  </nav>
+  <div class="right">
+    <a class="sm" href="/network">Discover the network</a>
+    <button class="mb" type="button" aria-expanded="false" aria-controls="menu" data-menu-open>Menu</button>
+  </div>
+</header>
+
+<div class="menu" id="menu" hidden data-menu>
+  <div class="mtop">
+    <a class="logo" href="/" aria-label="Rangeway home"><img src="/images/brand/rangeway-cream-amber.svg" alt="Rangeway" width="332" height="72" style="object-fit:contain" /></a>
+    <button class="mb" type="button" style="display:block" data-menu-close>Close</button>
+  </div>
+  <nav aria-label="Menu">
+    {nav.map((item) => (
+      <a href={item.href} aria-current={!item.external && isCurrent(item.href) ? "page" : undefined} {...(item.external ? ext : {})}>{item.label}</a>
+    ))}
+  </nav>
+  <div class="more">
+    <a href="/commitments">Our Commitments</a>
+    <a href={LINKS.investorPortal} {...ext}>Investors Portal</a>
+    <a href={LINKS.fieldNotes} {...ext}>Field Notes</a>
+  </div>
+</div>
+
+<script>
+  const panel = document.querySelector<HTMLElement>("[data-menu]");
+  const open = document.querySelector<HTMLButtonElement>("[data-menu-open]");
+  const close = document.querySelector<HTMLButtonElement>("[data-menu-close]");
+
+  const setMenu = (show: boolean) => {
+    if (!panel || !open) return;
+    panel.hidden = !show;
+    open.setAttribute("aria-expanded", String(show));
+    document.body.classList.toggle("menu-open", show);
+    (show ? close : open)?.focus();
+  };
+
+  open?.addEventListener("click", () => setMenu(true));
+  close?.addEventListener("click", () => setMenu(false));
+  panel?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setMenu(false)));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && panel && !panel.hidden) setMenu(false);
+  });
+  window.matchMedia("(min-width: 761px)").addEventListener("change", (event) => {
+    if (event.matches && panel && !panel.hidden) setMenu(false);
+  });
+</script>

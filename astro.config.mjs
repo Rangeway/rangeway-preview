@@ -17,7 +17,9 @@ export default defineConfig({
     })
   ],
   redirects: {
-    '/summit': '/network/summit',
+    '/summit': '/network',
+    '/network/summit': '/network',
+    '/team': '/our-story#team',
     '/host': 'https://chargevia.net'
   }
 });
