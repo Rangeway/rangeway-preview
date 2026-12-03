@@ -44,9 +44,10 @@ body{margin:0}
 .D .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgb(40 42 41/.78),rgb(40 42 41/.18) 46%,rgb(40 42 41/0) 66%)}
 .D .ht{position:absolute;left:64px;bottom:104px;z-index:1;color:#F5EBDD;max-width:640px}
 .D .ht h1{font-size:60px}
-.D .hero.nb .ht{bottom:76px}
+.D .hero.nb .ht{bottom:76px;max-width:none}
+.D .hero.nb .ht h1{font-size:clamp(60px,6.12vw,88px);line-height:1.04;letter-spacing:-.025em}
+.D .hero.nb:after{background:linear-gradient(to top,rgb(40 42 41/.86),rgb(40 42 41/.5) 38%,rgb(40 42 41/0) 74%)}
 .D .hero.nb img{object-position:50% 100%}
-.D .hl{display:none}
 .D .bar.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:600px;margin-top:-38px}
 .D .bar.two a{min-height:76px;padding:0 30px}
 .D .bar.two .go{flex-direction:column;align-items:stretch;gap:0;color:#282A29}
@@ -83,18 +84,27 @@ body{margin:0}
 .D .more{display:flex;justify-content:center;margin-top:48px}
 .D .pt{background:var(--tint);margin-top:128px;padding:96px 0 100px}
 .D .pt .ctr h2{font-size:32px}
-.D .lg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:940px;margin:44px auto 0}
-.D .lg li{height:104px;display:flex;align-items:center;justify-content:center}
-.D .lg img{width:auto;height:auto;max-width:136px;max-height:36px;filter:var(--logo);opacity:.82}
-.D .lg .sym img{max-width:58px;max-height:58px}
-.D .lg .stack img{max-width:98px;max-height:64px}
+.D .lg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:1040px;margin:48px auto 0}
+.D .lg li{height:132px;display:flex;align-items:center;justify-content:center;border-left:1px solid var(--line)}
+.D .lg li:nth-child(4n+1){border-left:0}
+.D .lg li:nth-child(n+5){border-top:1px solid var(--line)}
+.D .lg img{max-width:none;max-height:none;filter:var(--logo);opacity:.82}
+.D .lg img[alt="Ekoenergetyka"]{width:76px;height:76px;transform:translateY(-.7px)}
+.D .lg img[alt="HyWatts"]{width:153px;height:41.5px}
+.D .lg img[alt="Kitu Systems"]{width:104px;height:43.9px}
+.D .lg img[alt="LoüTeq"]{width:143.8px;height:45.9px;transform:translate(1.6px,-.7px)}
+.D .lg img[alt="Motive"]{width:124px;height:21.5px}
+.D .lg img[alt="Nerava"]{width:60px;height:60px;transform:translateX(2.5px)}
+.D .lg img[alt="Pebble"]{width:92px;height:61.2px}
+.D .lg img[alt="Rivian"]{width:50px;height:48.5px}
 .D .close{background:#505B4D;color:#F5EBDD;border-radius:18px;width:calc(100% - 48px);max-width:1640px;margin:128px auto 24px;padding:104px 40px;text-align:center}
 .D .close h2{font-size:46px}
 .D .close .sm{margin-top:34px}
 .D .ft{background:var(--foot);color:#F5EBDD;padding:72px 0 36px}
 .D .fg{display:grid;grid-template-columns:minmax(0,2.2fr) repeat(3,minmax(0,1fr));gap:48px}
 .D .fb .logo{display:block;width:150px;height:33px}
-.D .fs{font:600 20px/1.2 Raleway,Arial,sans-serif;margin-top:20px}
+.D .ftag{font:600 56px/1.06 Raleway,Arial,sans-serif;letter-spacing:-.02em;margin:0 0 60px}
+.D .ftag em{font-style:normal;color:#F4A855}
 .D address{font-style:normal;margin-top:20px;font-size:16px;opacity:.82}
 .D .ft nav h3{font:600 14px/1.2 'Source Sans 3',Arial,sans-serif;letter-spacing:0;opacity:.62;margin-bottom:10px}
 .D .ft nav a{display:block;padding:7px 0;font-size:16px}
@@ -209,20 +219,19 @@ body{margin:0}
 .D .g2c{grid-template-columns:minmax(0,1fr)}
 .D{font-size:17px}
 .D .top{grid-template-columns:1fr auto;height:62px;padding:0 18px}
-.D .top nav,.D .top .right .sm{display:none}
+.D .top nav{display:none}
 .D .top .logo{width:132px;height:29px}
 .D .hero{width:auto;margin:0 12px;height:540px;aspect-ratio:auto;border-radius:14px}
 .D .ht{left:22px;right:22px;bottom:64px}
 .D .hero.nb{height:500px}
-.D .hero.nb:after{background:linear-gradient(to top,rgb(40 42 41/.82),rgb(40 42 41/.28) 26%,rgb(40 42 41/0) 44%)}
-.D .hero.nb .ht{bottom:52px}
-.D .bar.two{grid-template-columns:minmax(0,1fr);margin-top:-36px}
+.D .hero.nb:after{background:linear-gradient(to top,rgb(40 42 41/.9),rgb(40 42 41/.62) 44%,rgb(40 42 41/0) 76%)}
+.D .hero.nb .ht{bottom:26px}
+.D .bar.two{grid-template-columns:minmax(0,1fr);margin-top:12px}
 .D .bar.two a{min-height:60px;padding:0 22px}
 .D .bar.two .go{align-items:stretch}
-.D .hero.nb .ht h1{font-size:36px}
-.D .hero.nb .ht p{display:none}
+.D .hero.nb .ht h1{font-size:min(44px,11.3vw)}
+.D .hero.nb .ht p{font-size:17px;margin-top:12px}
 .D .hero.nb img{object-position:54% 100%}
-.D .hl{display:block;margin:20px 22px 0;font-size:18px;line-height:1.5}
 .D .ht h1{font-size:40px}
 .D .ht p{font-size:17px;margin-top:12px}
 .D .bar{grid-template-columns:minmax(0,1fr);width:calc(100% - 48px);margin-top:-36px}
@@ -245,14 +254,17 @@ body{margin:0}
 .D .more{margin-top:34px}
 .D .pt{margin-top:76px;padding:60px 0 64px}
 .D .pt .ctr h2{font-size:25px}
-.D .lg{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:24px}
-.D .lg li{height:88px}
-.D .lg img{max-width:116px;max-height:30px}
-.D .lg .sym img{max-width:50px;max-height:50px}
-.D .lg .stack img{max-width:84px;max-height:56px}
+.D .lg{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:28px}
+.D .lg li{height:96px}
+.D .lg li:nth-child(n){border-left:1px solid var(--line);border-top:1px solid var(--line)}
+.D .lg li:nth-child(2n+1){border-left:0}
+.D .lg li:nth-child(-n+2){border-top:0}
+.D .lg li img{scale:.86}
 .D .close{width:auto;margin:76px 12px 12px;padding:60px 22px;border-radius:14px}
 .D .close h2{font-size:30px}
 .D .ft{padding-top:52px}
+.D .ftag{font-size:34px;margin-bottom:40px}
+.D .ftag span{display:block}
 .D .fg{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 20px}
 .D .fb{grid-column:1/-1}
 .D .fine{margin-top:40px}
@@ -310,9 +322,7 @@ body.menu-open{overflow:hidden}
    Both states declare the same filter and shadow lists so they interpolate smoothly. */
 .D .nav{position:fixed;z-index:25;top:0;left:0;right:0;pointer-events:none}
 .D .nav .top{pointer-events:auto;width:100%;max-width:none;height:auto;min-height:76px;margin:0 auto;padding:0 40px;border:1px solid transparent;border-bottom-color:var(--glass-line0);background:var(--glass0);-webkit-backdrop-filter:blur(16px) saturate(100%);backdrop-filter:blur(16px) saturate(100%);box-shadow:0 0 0 rgb(0 0 0/0),inset 0 1px 0 rgb(255 255 255/0);transition:width .46s cubic-bezier(.16,1,.3,1),min-height .46s cubic-bezier(.16,1,.3,1),margin-top .46s cubic-bezier(.16,1,.3,1),padding .46s cubic-bezier(.16,1,.3,1),border-radius .46s cubic-bezier(.16,1,.3,1),border-color .46s cubic-bezier(.16,1,.3,1),background .46s cubic-bezier(.16,1,.3,1),box-shadow .46s cubic-bezier(.16,1,.3,1),backdrop-filter .46s cubic-bezier(.16,1,.3,1)}
-.D .nav.is-scrolled .top{width:min(calc(100% - 48px),1080px);min-height:58px;margin-top:11px;padding:0 20px 0 26px;border-color:var(--glass-line);border-radius:999px;background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:0 14px 34px var(--glass-sh),inset 0 1px 0 var(--glass-hi)}
-.D .nav .sm{transition:min-height .46s cubic-bezier(.16,1,.3,1),border-radius .46s cubic-bezier(.16,1,.3,1),padding .46s cubic-bezier(.16,1,.3,1)}
-.D .nav.is-scrolled .sm{min-height:40px;padding:0 18px;border-radius:999px}
+.D .nav.is-scrolled .top{width:min(calc(100% - 48px),1080px);min-height:58px;margin-top:11px;padding:0 26px;border-color:var(--glass-line);border-radius:999px;background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:0 14px 34px var(--glass-sh),inset 0 1px 0 var(--glass-hi)}
 .D main{padding-top:76px}
 .D [id]{scroll-margin-top:96px}
 @media (max-width:760px){
