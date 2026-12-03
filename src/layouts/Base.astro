@@ -57,7 +57,8 @@ const orgJsonLd = {
     <link rel="canonical" href={canonical} />
     {SITE.noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#282A29" />
+    <meta name="theme-color" content="#F5EBDD" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#232524" media="(prefers-color-scheme: dark)" />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
@@ -76,7 +77,7 @@ const orgJsonLd = {
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <LogoSprite />
-    <div class="pg E">
+    <div class="pg D">
       <Header />
       <main id="main">
         <slot />
