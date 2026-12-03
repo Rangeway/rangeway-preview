@@ -5,6 +5,7 @@ import "@fontsource/source-sans-3/400.css";
 import "@fontsource/source-sans-3/600.css";
 import "../styles/global.css";
 import Header from "../components/Header.astro";
+import LogoSprite from "../components/LogoSprite.astro";
 import Footer from "../components/Footer.astro";
 import { SITE, LINKS } from "../config";
 
@@ -75,6 +76,7 @@ const orgJsonLd = {
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
+    <LogoSprite />
     <div class="pg D">
       <Header />
       <main id="main">

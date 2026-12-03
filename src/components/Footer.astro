@@ -1,4 +1,5 @@
 ---
+import Logo from "./Logo.astro";
 import { SITE, LINKS } from "../config";
 
 const year = new Date().getFullYear();
@@ -9,7 +10,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
   <div class="w">
     <div class="fg">
       <div class="fb">
-        <a class="logo" href="/" aria-label="Rangeway home"><img src="/images/brand/rangeway-cream-amber.svg" alt="Rangeway" width="332" height="72" style="object-fit:contain" loading="lazy" /></a>
+        <a class="logo" href="/" aria-label="Rangeway home"><Logo /></a>
         <p class="fs">{SITE.tagline}</p>
         <address>
           {SITE.address.street}<br />
