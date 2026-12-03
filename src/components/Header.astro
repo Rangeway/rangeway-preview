@@ -15,25 +15,24 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
 ---
 
 <header class="nav" id="site-nav" data-header>
-<div class="top">
-  <a class="logo" href="/" aria-label="Rangeway home">
-    <Logo />
-  </a>
-  <nav aria-label="Primary">
-    {nav.map((item) => (
-      <a href={item.href} aria-current={!item.external && isCurrent(item.href) ? "page" : undefined} {...(item.external ? ext : {})}>{item.label}</a>
-    ))}
-  </nav>
-  <div class="right">
-    <button class="mb" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu" data-menu-open><i aria-hidden="true"></i><i aria-hidden="true"></i></button>
+  <div class="rail">
+    <a class="logo" href="/" aria-label="Rangeway home">
+      <Logo />
+    </a>
+    <nav aria-label="Primary">
+      {nav.map((item) => (
+        <a href={item.href} aria-current={!item.external && isCurrent(item.href) ? "page" : undefined} {...(item.external ? ext : {})}>{item.label}</a>
+      ))}
+    </nav>
+    <a class="portal" href={LINKS.investorPortal} {...ext}>Investors Portal <span aria-hidden="true">↗</span></a>
+    <button class="tg" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu" data-menu-open><i aria-hidden="true"></i><i aria-hidden="true"></i></button>
   </div>
-</div>
 </header>
 
 <div class="menu" id="menu" hidden data-menu>
   <div class="mtop">
     <a class="logo" href="/" aria-label="Rangeway home"><Logo /></a>
-    <button class="mb x" type="button" style="display:block" aria-label="Close menu" data-menu-close><i aria-hidden="true"></i><i aria-hidden="true"></i></button>
+    <button class="tg x" type="button" aria-label="Close menu" data-menu-close><i aria-hidden="true"></i><i aria-hidden="true"></i></button>
   </div>
   <nav aria-label="Menu">
     {nav.map((item) => (
@@ -48,7 +47,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
 </div>
 
 <script>
-  // Full-width bar at the top of the page; a floating glass capsule once scrolled.
+  // Full-width bar at the top of the page; a floating glass pill once scrolled.
   const header = document.querySelector<HTMLElement>("[data-header]");
   if (header) {
     const syncScrolled = () => header.classList.toggle("is-scrolled", window.scrollY > 24);
@@ -74,7 +73,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && panel && !panel.hidden) setMenu(false);
   });
-  window.matchMedia("(min-width: 761px)").addEventListener("change", (event) => {
+  window.matchMedia("(min-width: 1001px)").addEventListener("change", (event) => {
     if (event.matches && panel && !panel.hidden) setMenu(false);
   });
 </script>

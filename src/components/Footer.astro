@@ -7,18 +7,18 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
 ---
 
 <footer class="ft">
-  <div class="w">
-    <p class="ftag"><span>Travel farther.</span> <span>Stop <em>better.</em></span></p>
-    <div class="fg">
-      <div class="fb">
-        <a class="logo" href="/" aria-label="Rangeway home"><Logo /></a>
-        <address>
-          {SITE.address.street}<br />
-          {SITE.address.city}, {SITE.address.region} {SITE.address.postal}<br />
-          <a href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</a><br />
-          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-        </address>
-      </div>
+  <div class="say"><p>Travel farther.</p><p>Stop <em>better.</em></p></div>
+  <div class="bd">
+    <div>
+      <a class="logo" href="/" aria-label="Rangeway home"><Logo /></a>
+      <address>
+        {SITE.address.street}<br />
+        {SITE.address.city}, {SITE.address.region} {SITE.address.postal}<br />
+        <a href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</a><br />
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      </address>
+    </div>
+    <div class="cols">
       <nav aria-label="Explore">
         <h3>Explore</h3>
         <a href="/network">Network</a>
@@ -41,10 +41,10 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
         <a href={LINKS.x} {...ext}>X</a>
       </nav>
     </div>
-    <div class="fine">
-      <span>© {year} {SITE.legalName}</span>
-      <span><a href="/privacy">Privacy</a><a href="/terms">Terms</a></span>
-    </div>
-    <p class="cnote">Site images are concept renderings.</p>
   </div>
+  <div class="fine">
+    <span>© {year} {SITE.legalName}</span>
+    <span><a href="/privacy">Privacy</a><a href="/terms">Terms</a></span>
+  </div>
+  <p class="cnote">Site images are concept renderings.</p>
 </footer>
