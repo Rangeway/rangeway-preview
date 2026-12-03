@@ -33,14 +33,14 @@ body{margin:0}
 .D{font-size:18px;line-height:1.6}
 .D h1,.D h2,.D h3{font-weight:600;letter-spacing:-.015em;line-height:1.14}
 .D .mut{color:var(--mut)}
-.D .top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:76px;padding:0 40px}
+.D .top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:76px;padding:0 40px;max-width:1720px;margin:0 auto}
 .D .top .logo{width:150px;height:33px}
 .D .top nav{display:flex;gap:34px;font-size:15px;font-weight:600}
 .D .top nav a{padding:14px 0}
 .D .top .right{display:flex;justify-content:flex-end;align-items:center}
 .D .sm{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;background:#F4A855;color:#282A29;font-weight:600;font-size:15px;border-radius:8px}
 .D .ol{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;border:1px solid var(--line-strong);font-weight:600;font-size:15px;border-radius:8px}
-.D .hero{position:relative;margin:0 24px;height:740px;border-radius:18px;overflow:hidden}
+.D .hero{position:relative;width:calc(100% - 48px);max-width:1640px;margin:0 auto;aspect-ratio:1392/740;border-radius:18px;overflow:hidden}
 .D .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgb(40 42 41/.78),rgb(40 42 41/.18) 46%,rgb(40 42 41/0) 66%)}
 .D .ht{position:absolute;left:64px;bottom:104px;z-index:1;color:#F5EBDD;max-width:640px}
 .D .ht h1{font-size:60px}
@@ -66,7 +66,7 @@ body{margin:0}
 .D .ln{font-weight:600;font-size:16px;color:var(--sage-text);margin-top:6px}
 .D .fc .ln + p{margin-top:12px;font-size:17px;padding-bottom:22px}
 .D .fc .ol{margin-top:auto}
-.D .panel{background:#505B4D;color:#F5EBDD;border-radius:18px;margin:0 24px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);overflow:hidden}
+.D .panel{background:#505B4D;color:#F5EBDD;border-radius:18px;width:calc(100% - 48px);max-width:1640px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);overflow:hidden}
 .D .panel > div{padding:88px 80px;align-self:center}
 .D .panel h2{font-size:38px}
 .D .panel p{margin-top:22px;opacity:.95}
@@ -84,7 +84,7 @@ body{margin:0}
 .D .lg img{width:auto;height:auto;max-width:136px;max-height:36px;filter:var(--logo);opacity:.82}
 .D .lg .sym img{max-width:58px;max-height:58px}
 .D .lg .stack img{max-width:98px;max-height:64px}
-.D .close{background:#505B4D;color:#F5EBDD;border-radius:18px;margin:128px 24px 24px;padding:104px 40px;text-align:center}
+.D .close{background:#505B4D;color:#F5EBDD;border-radius:18px;width:calc(100% - 48px);max-width:1640px;margin:128px auto 24px;padding:104px 40px;text-align:center}
 .D .close h2{font-size:46px}
 .D .close .sm{margin-top:34px}
 .D .ft{background:var(--foot);color:#F5EBDD;padding:72px 0 36px}
@@ -186,7 +186,7 @@ body{margin:0}
 .D .lgl li{list-style:disc;margin-left:24px}
 .D .lgl li + li{margin-top:8px}
 .D .lgl address{margin-top:16px;font-size:inherit;opacity:1}
-.D .hero.nf{height:780px;margin-bottom:24px}
+.D .hero.nf{aspect-ratio:1392/780;margin-bottom:24px}
 .D .hero.nf .ht{bottom:88px}
 .D .hero.nf .cta{margin-top:30px}
 .D .hero.nf .ol{border-color:rgba(245,235,221,.75)}
@@ -207,7 +207,7 @@ body{margin:0}
 .D .top{grid-template-columns:1fr auto;height:62px;padding:0 18px}
 .D .top nav,.D .top .right .sm{display:none}
 .D .top .logo{width:132px;height:29px}
-.D .hero{margin:0 12px;height:540px;border-radius:14px}
+.D .hero{width:auto;margin:0 12px;height:540px;aspect-ratio:auto;border-radius:14px}
 .D .ht{left:22px;right:22px;bottom:64px}
 .D .hero.nb{height:500px}
 .D .hero.nb:after{background:linear-gradient(to top,rgb(40 42 41/.82),rgb(40 42 41/.28) 26%,rgb(40 42 41/0) 44%)}
@@ -228,7 +228,7 @@ body{margin:0}
 .D .wide{margin:36px -10px 0;height:300px;border-radius:14px}
 .D .g3{grid-template-columns:minmax(0,1fr);gap:48px;margin-top:36px}
 .D .fc h3{font-size:24px;margin-top:18px}
-.D .panel{margin:0 12px;grid-template-columns:minmax(0,1fr);border-radius:14px}
+.D .panel{width:auto;margin:0 12px;grid-template-columns:minmax(0,1fr);border-radius:14px}
 .D .panel > div{padding:44px 24px 48px}
 .D .panel h2{font-size:28px}
 .D .panel figure{min-height:0;height:320px;order:-1}
@@ -242,7 +242,7 @@ body{margin:0}
 .D .lg img{max-width:116px;max-height:30px}
 .D .lg .sym img{max-width:50px;max-height:50px}
 .D .lg .stack img{max-width:84px;max-height:56px}
-.D .close{margin:76px 12px 12px;padding:60px 22px;border-radius:14px}
+.D .close{width:auto;margin:76px 12px 12px;padding:60px 22px;border-radius:14px}
 .D .close h2{font-size:30px}
 .D .ft{padding-top:52px}
 .D .fg{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 20px}
@@ -274,7 +274,7 @@ body{margin:0}
 .D .lgl{padding-top:60px}
 .D .lgl h1{font-size:36px}
 .D .lgl h2{font-size:21px;margin-top:36px}
-.D .hero.nf{height:600px;margin-bottom:12px}
+.D .hero.nf{height:600px;aspect-ratio:auto;margin-bottom:12px}
 .D .hero.nf .ht{bottom:44px}
 .D .end{height:76px}
 }
