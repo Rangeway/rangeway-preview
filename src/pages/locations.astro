@@ -31,9 +31,10 @@ import { BUILD_ID } from "../lib/build-id";
 <script>
   import type { Map as MapboxMap, GeoJSONSource, Popup } from "mapbox-gl";
   import {
-    FORMAT_LABEL, MAPBOX_TOKEN, availability, energyPrice, esc, hasPin, maxPowerKw, place,
-    reloadOnNewBuild, siteHref, siteKey, updatedText, watchSites, type Site, type Snapshot,
+    MAPBOX_TOKEN, energyPrice, esc, hasPin, place, reloadOnNewBuild, siteHref, siteKey, updatedText,
+    watchSites, type Site, type Snapshot,
   } from "../lib/live-sites";
+  import { availabilityHtml, siteCard } from "../lib/site-card";
 
   const root = document.querySelector<HTMLElement>("[data-locations]")!;
   const list = root.querySelector<HTMLOListElement>("[data-list]")!;
@@ -51,34 +52,10 @@ import { BUILD_ID } from "../lib/build-id";
       // Open sites first, then Coming Soon; the feed already orders each by name.
       .sort((a, b) => Number(a.comingSoon) - Number(b.comingSoon));
 
-  const thumb = (s: Site) =>
-    s.photos?.length
-      ? `<img src="${esc(s.photos[0])}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`
-      : "";
-
-  function availabilityHtml(s: Site) {
-    const a = availability(s);
-    if (a.kind !== "known") return `<span class="loc-av ${a.kind}"><i></i>${esc(a.label)}</span>`;
-    const tone = a.available > 0 ? "open" : "busy";
-    const unknown = a.unknown ? `<span class="loc-unk">${a.unknown} not reporting</span>` : "";
-    return `<span class="loc-av ${tone}"><i></i>${esc(a.label)} <b>${a.available} of ${a.total}</b></span>${unknown}`;
-  }
-
-  function card(s: Site) {
-    const kw = maxPowerKw(s);
-    const price = s.comingSoon ? null : energyPrice(s);
-    const meta = [s.format ? FORMAT_LABEL[s.format] : null, kw ? `Up to ${kw} kW` : null, price].filter(Boolean);
-    return `<li data-key="${esc(siteKey(s))}"><a class="loc-card" href="${siteHref(s)}">
-      <span class="loc-th f-${esc(s.format ?? "none")}${s.comingSoon ? " soon" : ""}">${thumb(s)}</span>
-      <span class="loc-tx"><b>${esc(s.name)}</b><span class="mut">${esc(place(s))}</span>
-      ${meta.length ? `<span class="loc-meta">${meta.map(esc).join(" · ")}</span>` : ""}
-      <span class="loc-avw">${availabilityHtml(s)}</span></span></a></li>`;
-  }
-
   function render() {
     if (!snapshot) return;
     const sites = visible();
-    list.innerHTML = sites.map(card).join("");
+    list.innerHTML = sites.map((site) => siteCard(site)).join("");
     empty.hidden = sites.length > 0;
     updated.textContent = updatedText(snapshot);
     root.classList.toggle("stale", snapshot.stale);

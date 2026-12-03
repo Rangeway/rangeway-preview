@@ -157,3 +157,12 @@
 .D .top .right .sm[aria-current]{box-shadow:inset 0 0 0 1.5px #282A29}
 @media (min-width:761px) and (max-width:1000px){.D .top nav .nl{display:inline}}
 @media (max-width:760px){.D .top .right .sm{display:none}}
+
+/* Format pages: the newest sites of that format. */
+.D .loc-trio{display:flex;justify-content:center;gap:0 32px;margin-top:48px}
+.D .loc-trio li{flex:0 1 calc((100% - 64px) / 3);min-width:0}
+.D .loc-trio li{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.D .loc-fmt.stale .loc-avw{opacity:.55}
+.D .loc-fmt-cta{display:flex;justify-content:center;margin-top:40px}
+@media (max-width:1000px){.D .loc-trio{flex-direction:column}.D .loc-trio li{flex:none}.D .loc-trio li+li{border-top:0}}
+@media (max-width:760px){.D .loc-trio{margin-top:28px}.D .loc-fmt-cta{margin-top:28px}}
