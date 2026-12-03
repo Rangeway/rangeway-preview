@@ -15,11 +15,5 @@ export default defineConfig({
     sitemap({
       filter: (page) => !page.includes('/contact/thanks')
     })
-  ],
-  redirects: {
-    '/summit': '/network',
-    '/network/summit': '/network',
-    '/team': '/our-story#team',
-    '/host': 'https://chargevia.net'
-  }
+  ]
 });
