@@ -1,7 +1,7 @@
 /* Rangeway: Direction D ("Quiet"). Brand kit v1.0, September 2026.
    Sage #505B4D, cream #F5EBDD, charcoal #282A29, amber #F4A855. */
-:root{color-scheme:light dark;--bg:#F5EBDD;--fg:#282A29;--mut:rgb(40 42 41/.78);--line:rgb(40 42 41/.2);--line-strong:rgb(40 42 41/.5);--card:#FBF6EE;--tint:rgb(80 91 77/.1);--input:#fff;--sage-text:#505B4D;--foot:#282A29;--logo:brightness(0);--shadow:0 14px 44px rgb(40 42 41/.12)}
-@media (prefers-color-scheme:dark){:root{--bg:#232524;--fg:#F5EBDD;--mut:rgb(245 235 221/.8);--line:rgb(245 235 221/.2);--line-strong:rgb(245 235 221/.5);--card:#2F3231;--tint:rgb(245 235 221/.05);--input:#1B1D1C;--sage-text:#B7C3B2;--foot:#191B1A;--logo:brightness(0) invert(.92);--shadow:0 14px 44px rgb(0 0 0/.4)}}
+:root{color-scheme:light dark;--glass0:rgb(245 235 221/.8);--glass:rgb(250 245 236/.64);--glass-line0:rgb(40 42 41/.07);--glass-line:rgb(40 42 41/.13);--glass-sh:rgb(40 42 41/.2);--glass-hi:rgb(255 255 255/.65);--bg:#F5EBDD;--fg:#282A29;--mut:rgb(40 42 41/.78);--line:rgb(40 42 41/.2);--line-strong:rgb(40 42 41/.5);--card:#FBF6EE;--tint:rgb(80 91 77/.1);--input:#fff;--sage-text:#505B4D;--foot:#282A29;--logo:brightness(0);--shadow:0 14px 44px rgb(40 42 41/.12)}
+@media (prefers-color-scheme:dark){:root{--glass0:rgb(35 37 36/.74);--glass:rgb(54 57 56/.5);--glass-line0:rgb(245 235 221/.08);--glass-line:rgb(245 235 221/.14);--glass-sh:rgb(0 0 0/.5);--glass-hi:rgb(245 235 221/.1);--bg:#232524;--fg:#F5EBDD;--mut:rgb(245 235 221/.8);--line:rgb(245 235 221/.2);--line-strong:rgb(245 235 221/.5);--card:#2F3231;--tint:rgb(245 235 221/.05);--input:#1B1D1C;--sage-text:#B7C3B2;--foot:#191B1A;--logo:brightness(0) invert(.92);--shadow:0 14px 44px rgb(0 0 0/.4)}}
 html{background:var(--bg)}
 body{margin:0}
 .pg{font-family:'Source Sans 3',Arial,sans-serif;font-size:19px;line-height:1.55;color:var(--fg);background:var(--bg);-webkit-font-smoothing:antialiased;overflow:hidden}
@@ -296,3 +296,19 @@ body{margin:0}
 body.menu-open{overflow:hidden}
 .D .cnote{margin-top:14px;opacity:.82;font-size:14px}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+/* Header: a full-width bar at the top of the page that contracts into a floating glass capsule on scroll.
+   Both states declare the same filter and shadow lists so they interpolate smoothly. */
+.D .nav{position:fixed;z-index:25;top:0;left:0;right:0;pointer-events:none}
+.D .nav .top{pointer-events:auto;width:100%;max-width:none;height:auto;min-height:76px;margin:0 auto;padding:0 40px;border:1px solid transparent;border-bottom-color:var(--glass-line0);background:var(--glass0);-webkit-backdrop-filter:blur(16px) saturate(100%);backdrop-filter:blur(16px) saturate(100%);box-shadow:0 0 0 rgb(0 0 0/0),inset 0 1px 0 rgb(255 255 255/0);transition:width .46s cubic-bezier(.16,1,.3,1),min-height .46s cubic-bezier(.16,1,.3,1),margin-top .46s cubic-bezier(.16,1,.3,1),padding .46s cubic-bezier(.16,1,.3,1),border-radius .46s cubic-bezier(.16,1,.3,1),border-color .46s cubic-bezier(.16,1,.3,1),background .46s cubic-bezier(.16,1,.3,1),box-shadow .46s cubic-bezier(.16,1,.3,1),backdrop-filter .46s cubic-bezier(.16,1,.3,1)}
+.D .nav.is-scrolled .top{width:min(calc(100% - 48px),1080px);min-height:58px;margin-top:11px;padding:0 9px 0 26px;border-color:var(--glass-line);border-radius:999px;background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:0 14px 34px var(--glass-sh),inset 0 1px 0 var(--glass-hi)}
+.D .nav .sm{transition:min-height .46s cubic-bezier(.16,1,.3,1),border-radius .46s cubic-bezier(.16,1,.3,1),padding .46s cubic-bezier(.16,1,.3,1)}
+.D .nav.is-scrolled .sm{min-height:40px;padding:0 18px;border-radius:999px}
+.D main{padding-top:76px}
+.D [id]{scroll-margin-top:96px}
+@media (max-width:760px){
+.D .nav .top{min-height:62px;padding:0 18px}
+.D .nav.is-scrolled .top{width:calc(100% - 24px);min-height:52px;margin-top:8px;padding:0 6px 0 18px}
+.D main{padding-top:62px}
+}
+@media (prefers-reduced-motion:reduce){.D .nav .top,.D .nav .sm{transition:none}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.D .nav .top{background:var(--bg)}}

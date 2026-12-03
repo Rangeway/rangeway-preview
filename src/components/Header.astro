@@ -13,7 +13,8 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
 const ext = { target: "_blank", rel: "noopener noreferrer" };
 ---
 
-<header class="top">
+<header class="nav" id="site-nav" data-header>
+<div class="top">
   <a class="logo" href="/" aria-label="Rangeway home">
     <picture>
       <source srcset="/images/brand/rangeway-cream-amber.svg" media="(prefers-color-scheme: dark)" />
@@ -29,6 +30,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     <a class="sm" href="/network">Discover the network</a>
     <button class="mb" type="button" aria-expanded="false" aria-controls="menu" data-menu-open>Menu</button>
   </div>
+</div>
 </header>
 
 <div class="menu" id="menu" hidden data-menu>
@@ -49,6 +51,14 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
 </div>
 
 <script>
+  // Full-width bar at the top of the page; a floating glass capsule once scrolled.
+  const header = document.querySelector<HTMLElement>("[data-header]");
+  if (header) {
+    const syncScrolled = () => header.classList.toggle("is-scrolled", window.scrollY > 24);
+    syncScrolled();
+    window.addEventListener("scroll", syncScrolled, { passive: true });
+  }
+
   const panel = document.querySelector<HTMLElement>("[data-menu]");
   const open = document.querySelector<HTMLButtonElement>("[data-menu-open]");
   const close = document.querySelector<HTMLButtonElement>("[data-menu-close]");
