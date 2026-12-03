@@ -4,7 +4,6 @@ import { LINKS } from "../config";
 
 const nav = [
   { label: "Network", href: "/network" },
-  { label: "Locations", href: "/locations" },
   { label: "Our Story", href: "/our-story" },
   { label: "Partners", href: "/partners" },
   { label: "Newsroom", href: LINKS.newsroom, external: true },
@@ -14,6 +13,7 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const isCurrent = (href: string) =>
   path === href || path.startsWith(`${href}/`) || (href === "/locations" && path === "/location");
 const ext = { target: "_blank", rel: "noopener noreferrer" };
+const locations = { label: "Locations", href: "/locations" };
 ---
 
 <header class="nav" id="site-nav" data-header>
@@ -22,11 +22,13 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     <Logo />
   </a>
   <nav aria-label="Primary">
+    <a class="nl" href={locations.href} aria-current={isCurrent(locations.href) ? "page" : undefined}>{locations.label}</a>
     {nav.map((item) => (
       <a href={item.href} aria-current={!item.external && isCurrent(item.href) ? "page" : undefined} {...(item.external ? ext : {})}>{item.label}</a>
     ))}
   </nav>
   <div class="right">
+    <a class="sm" href={locations.href} aria-current={isCurrent(locations.href) ? "page" : undefined}>{locations.label}</a>
     <button class="mb" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu" data-menu-open><i aria-hidden="true"></i><i aria-hidden="true"></i></button>
   </div>
 </div>
@@ -38,6 +40,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     <button class="mb x" type="button" style="display:block" aria-label="Close menu" data-menu-close><i aria-hidden="true"></i><i aria-hidden="true"></i></button>
   </div>
   <nav aria-label="Menu">
+    <a href={locations.href} aria-current={isCurrent(locations.href) ? "page" : undefined}>{locations.label}</a>
     {nav.map((item) => (
       <a href={item.href} aria-current={!item.external && isCurrent(item.href) ? "page" : undefined} {...(item.external ? ext : {})}>{item.label}</a>
     ))}
