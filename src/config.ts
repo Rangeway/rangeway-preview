@@ -29,7 +29,6 @@ export const LINKS = {
   newsroom: "https://newsroom.rangeway.co",
   investorPortal: "https://investors.rangeway.co",
   linkedinJobs: "https://www.linkedin.com/company/rangewayenergy/jobs/",
-  bluesky: "https://bsky.app/profile/rangeway.co",
   instagram: "https://instagram.com/RangewayEV",
   linkedin: "https://www.linkedin.com/company/rangewayenergy",
   x: "https://x.com/RangewayEV",
