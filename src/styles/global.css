@@ -46,6 +46,7 @@ body{margin:0}
 .D .ht h1{font-size:60px}
 .D .hero.nb .ht{bottom:64px}
 .D .hero.nb img{object-position:50% 100%}
+.D .hl{display:none}
 .D .ht p{font-size:20px;line-height:1.5;margin-top:18px;max-width:30em}
 .D .bar{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;max-width:1160px;margin:-52px auto 0;width:calc(100% - 176px);background:var(--card);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
 .D .bar a{display:flex;flex-direction:column;justify-content:center;padding:22px 30px;min-height:104px}
@@ -208,8 +209,13 @@ body{margin:0}
 .D .top .logo{width:132px;height:29px}
 .D .hero{margin:0 12px;height:540px;border-radius:14px}
 .D .ht{left:22px;right:22px;bottom:64px}
-.D .hero.nb .ht{bottom:28px}
-.D .hero.nb img{object-position:70% 100%}
+.D .hero.nb{height:500px}
+.D .hero.nb:after{background:linear-gradient(to top,rgb(40 42 41/.82),rgb(40 42 41/.28) 26%,rgb(40 42 41/0) 44%)}
+.D .hero.nb .ht{bottom:22px}
+.D .hero.nb .ht h1{font-size:36px}
+.D .hero.nb .ht p{display:none}
+.D .hero.nb img{object-position:54% 100%}
+.D .hl{display:block;margin:20px 22px 0;font-size:18px;line-height:1.5}
 .D .ht h1{font-size:40px}
 .D .ht p{font-size:17px;margin-top:12px}
 .D .bar{grid-template-columns:minmax(0,1fr);width:calc(100% - 48px);margin-top:-36px}
