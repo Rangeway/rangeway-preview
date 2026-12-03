@@ -14,16 +14,25 @@
 
 /* Map and list */
 .D .loc-split{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:40px;align-items:start}
-.D .loc-map{position:sticky;top:96px;height:min(720px,calc(100vh - 128px));min-height:480px;border-radius:12px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.D .loc-mapw{position:sticky;top:96px}
+.D .loc-map{height:min(720px,calc(100vh - 128px));min-height:480px;border-radius:12px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+/* Format colors: amber Trailhead, teal Waystation, terracotta Basecamp. Shared by the pins, filter and list. */
+.D .f-trailhead{--pin:#F4A855}.D .f-waystation{--pin:#3E8E8A}.D .f-basecamp{--pin:#C8553D}
+.D .loc-bar .sw{width:10px;height:10px;border-radius:50%;background:var(--pin)}
+.D .loc-key{position:absolute;left:12px;top:12px;display:flex;gap:14px;padding:7px 12px;border-radius:8px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:600;pointer-events:none}
+.D .loc-key span{display:inline-flex;align-items:center;gap:7px}
+.D .loc-key i{width:11px;height:11px;border-radius:50%}
+.D .loc-key .open{background:var(--fg)}
+.D .loc-key .soon{border:2.5px solid var(--fg)}
 .D .loc-list{display:grid;border-top:1px solid var(--line)}
 .D .loc-list li{border-bottom:1px solid var(--line)}
 .D .loc-card{display:grid;grid-template-columns:112px 1fr;gap:20px;padding:22px 8px;border-radius:10px;transition:background .15s}
 .D .loc-card:hover,.D .loc-list li.on .loc-card{background:var(--tint)}
 .D .loc-card:focus-visible{outline:2px solid #F4A855;outline-offset:-2px}
 .D .loc-th{display:block;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:var(--tint);position:relative}
-.D .loc-th::before{content:"";position:absolute;inset:0;margin:auto;width:28px;height:28px;border-radius:50%;border:2px solid var(--pin,#8A8F8C);opacity:.7}
+.D .loc-th::before{content:"";position:absolute;inset:0;margin:auto;width:26px;height:26px;border-radius:50%;background:var(--pin,var(--fg));opacity:.85}
+.D .loc-th.soon::before{background:none;border:3px solid var(--pin,var(--fg))}
 .D .loc-th img{position:relative}
-.D .loc-th.f-trailhead{--pin:#F4A855}.D .loc-th.f-waystation{--pin:#7E8D79}.D .loc-th.f-basecamp{--pin:var(--sage-text)}
 .D .loc-tx{display:flex;flex-direction:column;gap:3px;min-width:0}
 .D .loc-tx>b{font-family:Raleway,Arial,sans-serif;font-size:20px;line-height:1.2;letter-spacing:-.01em}
 .D .loc-tx .mut,.D .loc-meta{font-size:16px}
@@ -99,7 +108,8 @@
 
 @media (min-width:761px) and (max-width:1000px){
 .D .loc-split{grid-template-columns:1fr}
-.D .loc-map{position:relative;top:0;height:520px;min-height:0}
+.D .loc-mapw{position:relative;top:0}
+.D .loc-map{height:520px;min-height:0}
 .D .loc-hd,.D .loc-grid{grid-template-columns:1fr;gap:40px}
 .D .loc-aside{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
 .D .loc-aside>*+*{margin-top:0}
@@ -109,7 +119,9 @@
 .D .loc-bar{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;margin:0 -22px 20px;padding:0 22px;scrollbar-width:none}
 .D .loc-bar button{flex:none}
 .D .loc-split{grid-template-columns:1fr;gap:20px}
-.D .loc-map{position:relative;top:0;height:56vh;min-height:320px;max-height:460px;border-radius:10px}
+.D .loc-mapw{position:relative;top:0}
+.D .loc-map{height:56vh;min-height:320px;max-height:460px;border-radius:10px}
+.D .loc-key{font-size:13px;gap:12px;padding:6px 10px}
 .D .loc-card{grid-template-columns:88px 1fr;gap:16px;padding:18px 4px}
 .D .loc-tx>b{font-size:18px}
 .D .loc-d{padding:72px 0 76px}

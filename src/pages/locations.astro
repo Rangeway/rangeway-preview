@@ -10,12 +10,15 @@ import { BUILD_ID } from "../lib/build-id";
 <section class="loc" data-locations data-build={BUILD_ID}><div class="w">
   <div class="loc-bar" role="group" aria-label="Filter by format">
     <button type="button" aria-pressed="true" data-filter="all">All</button>
-    <button type="button" aria-pressed="false" data-filter="trailhead">Trailhead</button>
-    <button type="button" aria-pressed="false" data-filter="waystation">Waystation</button>
-    <button type="button" aria-pressed="false" data-filter="basecamp">Basecamp</button>
+    <button type="button" aria-pressed="false" data-filter="trailhead"><i class="sw f-trailhead" aria-hidden="true"></i>Trailhead</button>
+    <button type="button" aria-pressed="false" data-filter="waystation"><i class="sw f-waystation" aria-hidden="true"></i>Waystation</button>
+    <button type="button" aria-pressed="false" data-filter="basecamp"><i class="sw f-basecamp" aria-hidden="true"></i>Basecamp</button>
   </div>
   <div class="loc-split">
-    <div class="loc-map" data-map aria-label="Map of Rangeway locations" role="region"></div>
+    <div class="loc-mapw">
+      <div class="loc-map" data-map aria-label="Map of Rangeway locations" role="region"></div>
+      <p class="loc-key" aria-hidden="true"><span><i class="open"></i>Open</span><span><i class="soon"></i>Coming Soon</span></p>
+    </div>
     <div class="loc-side">
       <ol class="loc-list" data-list aria-live="polite"></ol>
       <p class="loc-empty mut" data-empty hidden>No locations match this filter.</p>
@@ -66,7 +69,7 @@ import { BUILD_ID } from "../lib/build-id";
     const price = s.comingSoon ? null : energyPrice(s);
     const meta = [s.format ? FORMAT_LABEL[s.format] : null, kw ? `Up to ${kw} kW` : null, price].filter(Boolean);
     return `<li data-key="${esc(siteKey(s))}"><a class="loc-card" href="${siteHref(s)}">
-      <span class="loc-th f-${esc(s.format ?? "none")}">${thumb(s)}</span>
+      <span class="loc-th f-${esc(s.format ?? "none")}${s.comingSoon ? " soon" : ""}">${thumb(s)}</span>
       <span class="loc-tx"><b>${esc(s.name)}</b><span class="mut">${esc(place(s))}</span>
       ${meta.length ? `<span class="loc-meta">${meta.map(esc).join(" · ")}</span>` : ""}
       <span class="loc-avw">${availabilityHtml(s)}</span></span></a></li>`;
@@ -103,7 +106,7 @@ import { BUILD_ID } from "../lib/build-id";
   let pending: Site[] = [];
   const dark = matchMedia("(prefers-color-scheme: dark)");
 
-  const PIN = { trailhead: "#F4A855", waystation: "#7E8D79", basecamp: "#505B4D", none: "#8A8F8C" };
+  const PIN = { trailhead: "#F4A855", waystation: "#3E8E8A", basecamp: "#C8553D" };
 
   function geojson(sites: Site[]) {
     return {
@@ -146,16 +149,18 @@ import { BUILD_ID } from "../lib/build-id";
 
   function addPins(m: MapboxMap) {
     m.addSource("sites", { type: "geojson", data: geojson(pending) });
-    const color = ["match", ["get", "format"], "trailhead", PIN.trailhead, "waystation", PIN.waystation, "basecamp", PIN.basecamp, PIN.none];
+    // A site without a format yet takes the text color, so it never reads as a fourth format.
+    const color = ["match", ["get", "format"], "trailhead", PIN.trailhead, "waystation", PIN.waystation, "basecamp", PIN.basecamp, dark.matches ? "#F5EBDD" : "#282A29"];
     m.addLayer({
       id: "sites",
       type: "circle",
       source: "sites",
       paint: {
+        // Open sites are solid dots; Coming Soon sites are rings in the same format color.
         "circle-radius": ["case", ["boolean", ["feature-state", "hover"], false], 11, 8],
         "circle-color": ["case", ["get", "soon"], dark.matches ? "#232524" : "#F5EBDD", color as never],
         "circle-stroke-color": ["case", ["get", "soon"], color as never, dark.matches ? "#232524" : "#FFFFFF"],
-        "circle-stroke-width": ["case", ["get", "soon"], 2.5, 2],
+        "circle-stroke-width": ["case", ["get", "soon"], 3, 2],
       },
     });
   }
