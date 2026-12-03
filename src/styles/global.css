@@ -79,7 +79,7 @@ body{margin:0}
 .D .more{display:flex;justify-content:center;margin-top:48px}
 .D .pt{background:var(--tint);margin-top:128px;padding:96px 0 100px}
 .D .pt .ctr h2{font-size:32px}
-.D .lg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:780px;margin:44px auto 0}
+.D .lg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:940px;margin:44px auto 0}
 .D .lg li{height:104px;display:flex;align-items:center;justify-content:center}
 .D .lg img{width:auto;height:auto;max-width:136px;max-height:36px;filter:var(--logo);opacity:.82}
 .D .lg .sym img{max-width:58px;max-height:58px}
@@ -237,11 +237,11 @@ body{margin:0}
 .D .more{margin-top:34px}
 .D .pt{margin-top:76px;padding:60px 0 64px}
 .D .pt .ctr h2{font-size:25px}
-.D .lg{margin-top:24px}
-.D .lg li{height:84px}
-.D .lg img{max-width:88px;max-height:26px}
-.D .lg .sym img{max-width:44px;max-height:44px}
-.D .lg .stack img{max-width:70px;max-height:48px}
+.D .lg{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:24px}
+.D .lg li{height:88px}
+.D .lg img{max-width:116px;max-height:30px}
+.D .lg .sym img{max-width:50px;max-height:50px}
+.D .lg .stack img{max-width:84px;max-height:56px}
 .D .close{width:auto;margin:76px 12px 12px;padding:60px 22px;border-radius:14px}
 .D .close h2{font-size:30px}
 .D .ft{padding-top:52px}
