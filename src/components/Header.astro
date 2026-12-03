@@ -28,7 +28,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
   </nav>
   <div class="right">
     <a class="sm" href="/network">Discover the network</a>
-    <button class="mb" type="button" aria-expanded="false" aria-controls="menu" data-menu-open>Menu</button>
+    <button class="mb" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu" data-menu-open><i aria-hidden="true"></i><i aria-hidden="true"></i></button>
   </div>
 </div>
 </header>
@@ -36,7 +36,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
 <div class="menu" id="menu" hidden data-menu>
   <div class="mtop">
     <a class="logo" href="/" aria-label="Rangeway home"><img src="/images/brand/rangeway-cream-amber.svg" alt="Rangeway" width="332" height="72" style="object-fit:contain" /></a>
-    <button class="mb" type="button" style="display:block" data-menu-close>Close</button>
+    <button class="mb x" type="button" style="display:block" aria-label="Close menu" data-menu-close><i aria-hidden="true"></i><i aria-hidden="true"></i></button>
   </div>
   <nav aria-label="Menu">
     {nav.map((item) => (
