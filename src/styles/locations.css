@@ -1,8 +1,25 @@
 /* Locations: the index (map hero and cards) and the page for each site. Uses the Quiet tokens from global.css. */
 .D .loc-upd{font-size:15px;color:var(--mut);min-height:1.4em}
 
+/* Photo hero at the top, like the other pages. */
+.D .loc-photo{aspect-ratio:1392/600}
+
+/* Format band: three photo cards linking to each format page. */
+.D .loc-band{background:var(--tint);border-radius:18px;width:calc(100% - 48px);max-width:1640px;margin:128px auto 0;padding:104px 0 112px}
+.D .loc-band+.close{margin-top:24px}
+.D .loc-fs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:56px}
+.D .loc-f{display:flex;flex-direction:column;background:var(--card);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.D .loc-f figure{aspect-ratio:4/3;overflow:hidden}
+.D .loc-f img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.D .loc-f:hover img{transform:scale(1.04)}
+.D .loc-f b{font:600 22px/1.2 Raleway,Arial,sans-serif;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:24px 26px 0}
+.D .loc-f b .lbl{display:inline-flex;align-items:center;gap:10px}
+.D .loc-f b .sw{width:11px;height:11px;border-radius:50%;background:var(--pin)}
+.D .loc-f>span{font-size:16px;color:var(--mut);padding:6px 26px 26px}
+.D .loc-f:focus-visible{outline:2px solid #F4A855;outline-offset:3px}
+
 /* Map hero, built like the Network hero, with the format filter as its floating bar. */
-.D .loc-hero{margin-top:64px;aspect-ratio:1392/640;background:var(--card)}
+.D .loc-hero{margin-top:88px;aspect-ratio:1392/640;background:var(--card)}
 .D .loc-hero:after{display:none}
 .D .loc-map{position:absolute;inset:0}
 .D .bar.four{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -126,6 +143,12 @@
 }
 @media (max-width:760px){
 .D .loc-hero{margin-top:40px;height:440px;aspect-ratio:auto}
+.D .loc-photo{height:460px;aspect-ratio:auto}
+.D .loc-band{width:auto;margin:76px 12px 0;padding:64px 0 72px;border-radius:14px}
+.D .loc-band+.close{margin-top:12px}
+.D .loc-fs{grid-template-columns:1fr;gap:20px;margin-top:36px}
+.D .loc-f b{font-size:20px;padding:20px 22px 0}
+.D .loc-f>span{padding:4px 22px 22px}
 .D .bar.four{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px}
 .D .loc-bar button{padding:16px 18px;min-height:76px}
 .D .loc-bar button:nth-child(3){border-left:0}
