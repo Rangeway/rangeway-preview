@@ -6,26 +6,26 @@ import { BUILD_ID } from "../lib/build-id";
 ---
 
 <Base title="Locations · Rangeway" description="Rangeway locations with live charger availability and pricing.">
-<section class="ph loc-ph"><div class="w"><h1>Locations</h1><p class="loc-upd" data-updated aria-live="polite"></p></div></section>
-<section class="loc" data-locations data-build={BUILD_ID}><div class="w">
-  <div class="loc-bar" role="group" aria-label="Filter by format">
-    <button type="button" aria-pressed="true" data-filter="all">All</button>
-    <button type="button" aria-pressed="false" data-filter="trailhead"><i class="sw f-trailhead" aria-hidden="true"></i>Trailhead</button>
-    <button type="button" aria-pressed="false" data-filter="waystation"><i class="sw f-waystation" aria-hidden="true"></i>Waystation</button>
-    <button type="button" aria-pressed="false" data-filter="basecamp"><i class="sw f-basecamp" aria-hidden="true"></i>Basecamp</button>
+<section class="ph"><div class="w"><h1>Locations</h1><p>Each Rangeway location is shaped by its corridor and community, and held to the same hospitality standard across the network.</p></div></section>
+<section class="loc-top" data-locations data-build={BUILD_ID}>
+  <div class="hero loc-hero">
+    <div class="loc-map" data-map aria-label="Map of Rangeway locations" role="region"></div>
+    <p class="loc-key" aria-hidden="true"><span><i class="open"></i>Open</span><span><i class="soon"></i>Coming Soon</span></p>
   </div>
-  <div class="loc-split">
-    <div class="loc-mapw">
-      <div class="loc-map" data-map aria-label="Map of Rangeway locations" role="region"></div>
-      <p class="loc-key" aria-hidden="true"><span><i class="open"></i>Open</span><span><i class="soon"></i>Coming Soon</span></p>
-    </div>
-    <div class="loc-side">
-      <ol class="loc-list" data-list aria-live="polite"></ol>
-      <p class="loc-empty mut" data-empty hidden>No locations match this filter.</p>
-      <p class="loc-empty mut" data-error hidden>Locations couldn't be loaded. Check your connection and refresh the page.</p>
-    </div>
+  <div class="bar four loc-bar" role="group" aria-label="Filter by format">
+    <button type="button" aria-pressed="true" data-filter="all"><b>All locations</b><span data-n></span></button>
+    <button type="button" aria-pressed="false" data-filter="trailhead"><b><span class="lbl"><i class="sw f-trailhead" aria-hidden="true"></i>Trailhead</span></b><span data-n></span></button>
+    <button type="button" aria-pressed="false" data-filter="waystation"><b><span class="lbl"><i class="sw f-waystation" aria-hidden="true"></i>Waystation</span></b><span data-n></span></button>
+    <button type="button" aria-pressed="false" data-filter="basecamp"><b><span class="lbl"><i class="sw f-basecamp" aria-hidden="true"></i>Basecamp</span></b><span data-n></span></button>
   </div>
-</div></section>
+  <div class="w loc-body">
+    <p class="loc-upd" data-updated aria-live="polite"></p>
+    <ol class="loc-cards" data-list aria-live="polite"></ol>
+    <p class="loc-empty mut" data-empty hidden>No locations match this filter.</p>
+    <p class="loc-empty mut" data-error hidden>Locations couldn't be loaded. Check your connection and refresh the page.</p>
+  </div>
+</section>
+<section class="close"><h2>The network keeps building.</h2><p>Follow along as new sites come online.</p><div class="cta"><a class="sm" href="https://fieldnotes.rangeway.co" target="_blank" rel="noopener noreferrer">Subscribe to Field Notes</a><a class="ol" href="/our-story">Read our story</a></div></section>
 </Base>
 
 <script>
@@ -61,7 +61,7 @@ import { BUILD_ID } from "../lib/build-id";
     root.classList.toggle("stale", snapshot.stale);
     for (const b of buttons) {
       const n = b.dataset.filter === "all" ? snapshot.sites.length : snapshot.sites.filter((s) => s.format === b.dataset.filter).length;
-      b.dataset.count = String(n);
+      b.querySelector<HTMLElement>("[data-n]")!.textContent = `${n} ${n === 1 ? "location" : "locations"}`;
     }
     updateMap(sites);
   }
@@ -134,10 +134,10 @@ import { BUILD_ID } from "../lib/build-id";
       source: "sites",
       paint: {
         // Open sites are solid dots; Coming Soon sites are rings in the same format color.
-        "circle-radius": ["case", ["boolean", ["feature-state", "hover"], false], 11, 8],
+        "circle-radius": ["case", ["boolean", ["feature-state", "hover"], false], 13, 10],
         "circle-color": ["case", ["get", "soon"], dark.matches ? "#232524" : "#F5EBDD", color as never],
         "circle-stroke-color": ["case", ["get", "soon"], color as never, dark.matches ? "#232524" : "#FFFFFF"],
-        "circle-stroke-width": ["case", ["get", "soon"], 3, 2],
+        "circle-stroke-width": ["case", ["get", "soon"], 3.5, 2.5],
       },
     });
   }
@@ -151,7 +151,8 @@ import { BUILD_ID } from "../lib/build-id";
     }
     const lngs = pins.map((s) => s.longitude!);
     const lats = pins.map((s) => s.latitude!);
-    const pad = innerWidth > 760 ? 72 : 40;
+    // Keep pins clear of the key at the top and the format bar over the bottom edge.
+    const pad = innerWidth > 760 ? { top: 90, bottom: 120, left: 90, right: 90 } : { top: 64, bottom: 56, left: 40, right: 40 };
     m.fitBounds([[Math.min(...lngs), Math.min(...lats)], [Math.max(...lngs), Math.max(...lats)]], { padding: pad, maxZoom: 11, duration: 0 });
   }
 
@@ -179,14 +180,22 @@ import { BUILD_ID } from "../lib/build-id";
     const { default: mapboxgl } = await import("mapbox-gl");
     mapboxgl.accessToken = MAPBOX_TOKEN;
     const style = () => `mapbox://styles/mapbox/${dark.matches ? "dark" : "light"}-v11`;
-    const m = new mapboxgl.Map({ container: mapEl, style: style(), center: [-112, 36], zoom: 4.2, attributionControl: true, cooperativeGestures: innerWidth <= 760 });
+    const m = new mapboxgl.Map({ container: mapEl, style: style(), center: [-112, 36], zoom: 4.2, attributionControl: true, cooperativeGestures: true });
     map = m;
     m.addControl(new mapboxgl.NavigationControl({ showCompass: false }), "top-right");
+    // The hero's height changes between layouts; re-measure and re-frame the pins when it does.
+    let lastWidth = mapEl.clientWidth;
+    new ResizeObserver(() => {
+      m.resize();
+      if (mapReady && Math.abs(mapEl.clientWidth - lastWidth) > 40) fit(m, pending);
+      lastWidth = mapEl.clientWidth;
+    }).observe(mapEl);
     m.on("style.load", () => {
       brandStyle(m, dark.matches);
       addPins(m);
       mapReady = true;
       fitNext = true;
+      m.resize();
       updateMap(pending);
     });
     dark.addEventListener("change", () => {
@@ -219,7 +228,6 @@ import { BUILD_ID } from "../lib/build-id";
       const item = list.querySelector<HTMLElement>(`[data-key="${CSS.escape(key!)}"]`);
       list.querySelectorAll(".on").forEach((n) => n.classList.remove("on"));
       item?.classList.add("on");
-      if (innerWidth > 760) item?.scrollIntoView({ block: "nearest", behavior: "smooth" });
     });
   }
 

@@ -1,8 +1,15 @@
 // The list card for a site, shared by /locations and the format pages.
-import { FORMAT_LABEL, availability, energyPrice, esc, maxPowerKw, place, siteHref, siteKey, type Site } from "./live-sites";
+import {
+  FORMAT_LABEL, availability, energyPrice, esc, hasPin, maxPowerKw, place, siteHref, siteKey, staticMapUrl, type Site,
+} from "./live-sites";
 
-const thumb = (s: Site) =>
-  s.photos?.length ? `<img src="${esc(s.photos[0])}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : "";
+// A site's first photo; until it has one, a small map of where it is.
+function thumb(s: Site) {
+  if (s.photos?.length) return `<img src="${esc(s.photos[0])}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`;
+  if (!hasPin(s)) return "";
+  const size = { width: 600, height: 400, zoom: 12.2 };
+  return `<picture class="map"><source media="(prefers-color-scheme: dark)" srcset="${esc(staticMapUrl(s, { ...size, dark: true }))}"><img src="${esc(staticMapUrl(s, { ...size, dark: false }))}" alt="" loading="lazy" decoding="async" onerror="this.parentElement.remove()"></picture>`;
+}
 
 export function availabilityHtml(s: Site) {
   const a = availability(s);

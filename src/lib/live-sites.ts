@@ -195,6 +195,16 @@ export const fullAddress = (site: Site) =>
 
 export const hasPin = (site: Site) => Number.isFinite(site.latitude) && Number.isFinite(site.longitude);
 
+const PIN_HEX: Record<Format, string> = { trailhead: "F4A855", waystation: "3E8E8A", basecamp: "C8553D" };
+
+/** A Mapbox static map of the site with a pin in its format color, light or dark. */
+export function staticMapUrl(site: Site, opts: { width: number; height: number; zoom: number; dark: boolean }) {
+  const ll = `${site.longitude},${site.latitude}`;
+  const pin = site.format ? PIN_HEX[site.format] : opts.dark ? "F5EBDD" : "282A29";
+  const style = opts.dark ? "dark-v11" : "light-v11";
+  return `https://api.mapbox.com/styles/v1/mapbox/${style}/static/pin-l+${pin}(${ll})/${ll},${opts.zoom},0/${opts.width}x${opts.height}@2x?access_token=${MAPBOX_TOKEN}&attribution=false&logo=false`;
+}
+
 export function directionsUrl(site: Site) {
   const to = site.address ? fullAddress(site) : `${site.latitude},${site.longitude}`;
   return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(to)}`;
