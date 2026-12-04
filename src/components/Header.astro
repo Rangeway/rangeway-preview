@@ -53,14 +53,6 @@ const locations = { label: "Locations", href: "/locations" };
 </div>
 
 <script>
-  // Full-width bar at the top of the page; a floating glass capsule once scrolled.
-  const header = document.querySelector<HTMLElement>("[data-header]");
-  if (header) {
-    const syncScrolled = () => header.classList.toggle("is-scrolled", window.scrollY > 24);
-    syncScrolled();
-    window.addEventListener("scroll", syncScrolled, { passive: true });
-  }
-
   const panel = document.querySelector<HTMLElement>("[data-menu]");
   const open = document.querySelector<HTMLButtonElement>("[data-menu-open]");
   const close = document.querySelector<HTMLButtonElement>("[data-menu-close]");
