@@ -1,6 +1,6 @@
 # rangeway-preview
 
-Staging build of the redesigned Rangeway marketing site ("The Road", November 2026). Astro, static, deploys to a Hostinger VPS at **https://preview.rangeway.co**.
+Staging build of the Current Mile network site (rebranded from Rangeway, December 2026; same source as cm.rangeway.co in `Rangeway/current-mile-group` on `cm-network`). The previous Rangeway preview is kept on the `archive/preview-2026-12-05` branch. Astro, static, deploys to a Hostinger VPS at **https://preview.rangeway.co**.
 
 > Preview stays **noindexed** (`public/robots.txt` + `SITE.noindex` in `src/config.ts`). Do not open crawlers until production cutover.
 

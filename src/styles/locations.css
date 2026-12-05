@@ -42,7 +42,7 @@
 .D .loc-cards .loc-th.soon::before{border-width:4px}
 .D .loc-cards li.on .loc-th{box-shadow:0 0 0 3px #F4A855}
 .D .loc-cards .loc-tx>b{font-size:24px}
-/* Format colors: amber Trailhead, teal Waystation, terracotta Basecamp. Shared by the pins, filter and cards. */
+/* Format colors: amber Grove, teal Pavilion, terracotta Reserve. Shared by the pins, filter and cards. */
 .D .f-trailhead{--pin:#F4A855}.D .f-waystation{--pin:#3E8E8A}.D .f-basecamp{--pin:#C8553D}
 .D .loc-bar .sw{width:11px;height:11px;border-radius:50%;background:var(--pin);flex:none}
 .D .loc-key{position:absolute;left:16px;top:16px;display:flex;gap:14px;padding:8px 13px;border-radius:9px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:600;pointer-events:none;z-index:1}

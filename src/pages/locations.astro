@@ -5,19 +5,19 @@ import Base from "../layouts/Base.astro";
 import { BUILD_ID } from "../lib/build-id";
 ---
 
-<Base title="Locations · Rangeway" description="Rangeway locations with live charger availability and pricing.">
-<section><div class="hero dk loc-photo"><img src="/images/photos/waystation-blue-hour-1800.webp" srcset="/images/photos/waystation-blue-hour-900.webp 900w, /images/photos/waystation-blue-hour-1800.webp 1672w" sizes="100vw" width="1672" height="941" loading="eager" fetchpriority="high" decoding="async" alt="A Waystation canopy lit at blue hour beside a desert highway" style="object-position:50% 60%">
-<div class="ht in"><h1>Locations</h1><p>Each Rangeway location is shaped by its corridor and community, and held to the same hospitality standard across the network.</p></div></div></section>
+<Base title="Locations · Current Mile" description="Current Mile locations with live charger availability and pricing.">
+<section><div class="hero dk loc-photo"><img src="/images/photos/waystation-blue-hour-1800.webp" srcset="/images/photos/waystation-blue-hour-900.webp 900w, /images/photos/waystation-blue-hour-1800.webp 1672w" sizes="100vw" width="1672" height="941" loading="eager" fetchpriority="high" decoding="async" alt="A Pavilion canopy lit at blue hour beside a desert highway" style="object-position:50% 60%">
+<div class="ht in"><h1>Locations</h1><p>Each Current Mile location is shaped by its corridor and community, and held to the same hospitality standard across the network.</p></div></div></section>
 <section class="loc-top" data-locations data-build={BUILD_ID}>
   <div class="hero loc-hero">
-    <div class="loc-map" data-map aria-label="Map of Rangeway locations" role="region"></div>
+    <div class="loc-map" data-map aria-label="Map of Current Mile locations" role="region"></div>
     <p class="loc-key" aria-hidden="true"><span><i class="open"></i>Open</span><span><i class="soon"></i>Coming Soon</span></p>
   </div>
   <div class="bar four loc-bar" role="group" aria-label="Filter by format">
     <button type="button" aria-pressed="true" data-filter="all"><b>All locations</b><span data-n></span></button>
-    <button type="button" aria-pressed="false" data-filter="trailhead"><b><span class="lbl"><i class="sw f-trailhead" aria-hidden="true"></i>Trailhead</span></b><span data-n></span></button>
-    <button type="button" aria-pressed="false" data-filter="waystation"><b><span class="lbl"><i class="sw f-waystation" aria-hidden="true"></i>Waystation</span></b><span data-n></span></button>
-    <button type="button" aria-pressed="false" data-filter="basecamp"><b><span class="lbl"><i class="sw f-basecamp" aria-hidden="true"></i>Basecamp</span></b><span data-n></span></button>
+    <button type="button" aria-pressed="false" data-filter="trailhead"><b><span class="lbl"><i class="sw f-trailhead" aria-hidden="true"></i>Grove</span></b><span data-n></span></button>
+    <button type="button" aria-pressed="false" data-filter="waystation"><b><span class="lbl"><i class="sw f-waystation" aria-hidden="true"></i>Pavilion</span></b><span data-n></span></button>
+    <button type="button" aria-pressed="false" data-filter="basecamp"><b><span class="lbl"><i class="sw f-basecamp" aria-hidden="true"></i>Reserve</span></b><span data-n></span></button>
   </div>
   <div class="w loc-body">
     <p class="loc-upd" data-updated aria-live="polite"></p>
@@ -27,7 +27,7 @@ import { BUILD_ID } from "../lib/build-id";
   </div>
 </section>
 <section class="loc-band"><div class="w"><div class="ctr"><h2>One standard, three expressions.</h2><p class="mut">Each format delivers the same hospitality promise at a scale that fits the corridor.</p></div>
-<div class="loc-fs"><a class="loc-f f-trailhead" href="/network/trailhead"><figure><img src="/images/photos/trailhead-market-2-900.webp" srcset="/images/photos/trailhead-market-2-900.webp 900w, /images/photos/trailhead-market-2-1800.webp 1672w" sizes="(max-width: 760px) 100vw, 33vw" width="1672" height="941" loading="lazy" decoding="async" alt="A Trailhead with charging in front of a neighborhood market"></figure><b><span class="lbl"><i class="sw" aria-hidden="true"></i>Trailhead</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></b><span>The stop that always works</span></a><a class="loc-f f-waystation" href="/network/waystation"><figure><img src="/images/photos/waystation-day-900.webp" srcset="/images/photos/waystation-day-900.webp 900w, /images/photos/waystation-day-1800.webp 1672w" sizes="(max-width: 760px) 100vw, 33vw" width="1672" height="941" loading="lazy" decoding="async" alt="A Waystation canopy and lounge in daylight"></figure><b><span class="lbl"><i class="sw" aria-hidden="true"></i>Waystation</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></b><span>Streamlined comfort</span></a><a class="loc-f f-basecamp" href="/network/basecamp"><figure><img src="/images/photos/basecamp-day-900.webp" srcset="/images/photos/basecamp-day-900.webp 900w, /images/photos/basecamp-day-1800.webp 1800w" sizes="(max-width: 760px) 100vw, 33vw" width="1800" height="1195" loading="lazy" decoding="async" alt="A Basecamp canopy and lodge in daylight below the mountains"></figure><b><span class="lbl"><i class="sw" aria-hidden="true"></i>Basecamp</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></b><span>The full-service destination</span></a></div></div></section>
+<div class="loc-fs"><a class="loc-f f-trailhead" href="/network/grove"><figure><img src="/images/photos/trailhead-market-2-900.webp" srcset="/images/photos/trailhead-market-2-900.webp 900w, /images/photos/trailhead-market-2-1800.webp 1672w" sizes="(max-width: 760px) 100vw, 33vw" width="1672" height="941" loading="lazy" decoding="async" alt="A Grove with charging in front of a neighborhood market"></figure><b><span class="lbl"><i class="sw" aria-hidden="true"></i>Grove</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></b><span>The stop that always works</span></a><a class="loc-f f-waystation" href="/network/pavilion"><figure><img src="/images/photos/waystation-day-900.webp" srcset="/images/photos/waystation-day-900.webp 900w, /images/photos/waystation-day-1800.webp 1672w" sizes="(max-width: 760px) 100vw, 33vw" width="1672" height="941" loading="lazy" decoding="async" alt="A Pavilion canopy and lounge in daylight"></figure><b><span class="lbl"><i class="sw" aria-hidden="true"></i>Pavilion</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></b><span>Streamlined comfort</span></a><a class="loc-f f-basecamp" href="/network/reserve"><figure><img src="/images/photos/basecamp-day-900.webp" srcset="/images/photos/basecamp-day-900.webp 900w, /images/photos/basecamp-day-1800.webp 1800w" sizes="(max-width: 760px) 100vw, 33vw" width="1800" height="1195" loading="lazy" decoding="async" alt="A Reserve canopy and lodge in daylight below the mountains"></figure><b><span class="lbl"><i class="sw" aria-hidden="true"></i>Reserve</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></b><span>The full-service destination</span></a></div></div></section>
 <section class="close"><h2>The network keeps building.</h2><p>Follow along as new sites come online.</p><div class="cta"><a class="sm" href="https://fieldnotes.rangeway.co" target="_blank" rel="noopener noreferrer">Subscribe to Field Notes</a><a class="ol" href="/our-story">Read our story</a></div></section>
 </Base>
 
@@ -100,7 +100,7 @@ import { BUILD_ID } from "../lib/build-id";
     };
   }
 
-  // Mapbox's light and dark styles, recolored to the Rangeway palette.
+  // Mapbox's light and dark styles, recolored to the Current Mile palette.
   function brandStyle(m: MapboxMap, isDark: boolean) {
     const c = isDark
       ? { bg: "#232524", land: "#2A2D2C", park: "#2E342D", water: "#1A1D1C", road: "#3A3E3C", road2: "#323534", text: "#C9C2B6", halo: "#232524", bound: "#4A4E4C" }

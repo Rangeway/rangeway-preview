@@ -5,13 +5,13 @@
 import { SITE_NOINDEX, SITE_ORIGIN } from "../site.config.mjs";
 
 export const SITE = {
-  name: "Rangeway",
-  legalName: "Rangeway Energy, Inc.",
-  tagline: "Travel farther. Stop better.",
+  name: "Current Mile",
+  legalName: "Current Mile Group",
+  tagline: "Rest well. Leave charged.",
   description:
     "America's first hospitality-driven EV charging network. Designed by hospitality operators, with the stop as the product.",
   origin: SITE_ORIGIN,
-  email: "hello@rangeway.co",
+  email: "hello@currentmile.com",
   phone: "+16502002423",
   phoneDisplay: "(650) 200-2423",
   address: {

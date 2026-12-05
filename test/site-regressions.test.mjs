@@ -15,7 +15,7 @@ const read = (file) => readFileSync(file, "utf8");
 
 test("every page of the site exists", () => {
   const pages = [
-    "index", "network", "network/trailhead", "network/waystation", "network/basecamp",
+    "index", "network", "network/grove", "network/pavilion", "network/reserve",
     "our-story", "partners", "commitments", "contact", "contact/thanks",
     "privacy", "terms", "404", "locations", "location",
   ];
@@ -26,9 +26,9 @@ test("copy follows the brand voice rules", () => {
   for (const file of sources) {
     const text = read(file);
     assert.doesNotMatch(text, /—/, `${file} contains an em dash`);
-    assert.doesNotMatch(text, /Rangeway Summit/, `${file} says "Rangeway Summit"`);
+    assert.doesNotMatch(text, /Current Mile Summit/, `${file} says "Current Mile Summit"`);
     assert.doesNotMatch(text, /Driver's Lounge/, `${file} capitalizes driver's lounge`);
-    assert.doesNotMatch(text, /Host a Rangeway/i, `${file} uses Rangeway as a descriptor`);
+    assert.doesNotMatch(text, /Host a Current Mile/i, `${file} uses Current Mile as a descriptor`);
   }
 });
 
@@ -36,8 +36,11 @@ test("retired material stays out", () => {
   for (const file of sources) {
     const text = read(file);
     assert.doesNotMatch(text, /Summit/, `${file} mentions the retired Summit format`);
-    assert.doesNotMatch(text, /ChargeVia/, `${file} mentions ChargeVia, which is now Trailhead`);
+    assert.doesNotMatch(text, /ChargeVia/, `${file} mentions ChargeVia, which is now Grove`);
     assert.doesNotMatch(text, /Reichgelt/, `${file} mentions a retired team member`);
+    assert.doesNotMatch(text, /\b(Trailhead|Waystation|Basecamp)s?\b/, `${file} uses a Rangeway format name`);
+    assert.doesNotMatch(text, /\bRangeway\b/, `${file} uses the Rangeway name`);
+    assert.doesNotMatch(text, /@rangeway\.co\b/, `${file} uses a rangeway.co email address`);
   }
 });
 

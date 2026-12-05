@@ -1,4 +1,4 @@
-// Live Rangeway locations from Overlook: a public JSON snapshot on load, then a GraphQL
+// Live Current Mile locations from Overlook: a public JSON snapshot on load, then a GraphQL
 // subscription that replaces the whole list on every result. See Overlook's integration notes.
 import { createClient } from "graphql-ws";
 
@@ -173,10 +173,13 @@ export function reloadOnNewBuild(buildId: string) {
 
 // ---------- formatting ----------
 
+// Overlook still keys formats by their original names; these are the page slugs on this site.
+export const FORMAT_SLUG: Record<Format, string> = { trailhead: "grove", waystation: "pavilion", basecamp: "reserve" };
+
 export const FORMAT_LABEL: Record<Format, string> = {
-  trailhead: "Trailhead",
-  waystation: "Waystation",
-  basecamp: "Basecamp",
+  trailhead: "Grove",
+  waystation: "Pavilion",
+  basecamp: "Reserve",
 };
 
 export const esc = (value: unknown) =>

@@ -18,7 +18,7 @@ interface Props {
 }
 
 const {
-  title = "Rangeway · Travel farther. Stop better.",
+  title = "Current Mile · Rest well. Leave charged.",
   description = SITE.description,
   image = "/images/og.jpg",
 } = Astro.props;
@@ -32,7 +32,7 @@ const orgJsonLd = {
   name: SITE.name,
   legalName: SITE.legalName,
   url: SITE.origin,
-  logo: `${SITE.origin}/favicon.svg`,
+  logo: `${SITE.origin}/images/brand/current-mile-logo.png`,
   description: SITE.description,
   email: SITE.email,
   telephone: SITE.phone,
@@ -53,7 +53,9 @@ const orgJsonLd = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -67,7 +69,7 @@ const orgJsonLd = {
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:site_name" content="Rangeway" />
+    <meta property="og:site_name" content="Current Mile" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
