@@ -27,7 +27,9 @@ test("copy follows the brand voice rules", () => {
     const text = read(file);
     assert.doesNotMatch(text, /—/, `${file} contains an em dash`);
     assert.doesNotMatch(text, /Current Mile Summit/, `${file} says "Current Mile Summit"`);
-    assert.doesNotMatch(text, /Driver's Lounge/, `${file} capitalizes driver's lounge`);
+    // Title-case headings may capitalize it; body copy keeps it lowercase.
+    const body = text.replace(/<h[1-6][^>]*>[^<]*<\/h[1-6]>/g, "");
+    assert.doesNotMatch(body, /Driver's Lounge/, `${file} capitalizes driver's lounge`);
     assert.doesNotMatch(text, /Host a Current Mile/i, `${file} uses Current Mile as a descriptor`);
   }
 });
