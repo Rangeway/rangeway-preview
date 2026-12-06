@@ -1,0 +1,56 @@
+---
+// The two formats a format page is not about, as cards linking to their pages. Same on all three format pages.
+type Slug = "grove" | "pavilion" | "reserve";
+
+interface Props {
+  current: Slug;
+}
+const { current } = Astro.props;
+
+const formats: { slug: Slug; name: string; line: string; text: string; img: string; w: number; h: number; alt: string; pos?: string }[] = [
+  {
+    slug: "grove",
+    name: "Grove",
+    line: "The stop that always works",
+    text: "Our fast-charging format for existing retail, gas-station, and hospitality properties, making charging part of a stop for coffee, a meal, or a break.",
+    img: "trailhead-market",
+    w: 1672,
+    h: 941,
+    alt: "A Rivian charging at a Grove in front of a neighborhood market",
+  },
+  {
+    slug: "pavilion",
+    name: "Pavilion",
+    line: "Streamlined comfort",
+    text: "An automated, unstaffed stop with ultra-fast charging, a climate-controlled driver's lounge, comfortable restrooms, generous seating, and high-speed Wi-Fi. The heart of the network.",
+    img: "waystation-day",
+    w: 1671,
+    h: 941,
+    alt: "A Pavilion in daylight: a glass-fronted driver's lounge beside two dual-port fast chargers under a canopy, with an electric SUV charging",
+    pos: "32% 50%",
+  },
+  {
+    slug: "reserve",
+    name: "Reserve",
+    line: "The full-service destination",
+    text: "Ultra-fast charging, a staffed driver's lounge, and a staffed cafe. Our flagship experience on high-traffic corridors.",
+    img: "basecamp-patio",
+    w: 1800,
+    h: 1195,
+    alt: "Guests on a Reserve cafe patio beside the charging canopy at golden hour",
+  },
+];
+const others = formats.filter((f) => f.slug !== current);
+---
+
+<section class="sec"><div class="w"><div class="ctr"><h2>One standard, three expressions.</h2><p class="mut">Each format delivers the same hospitality promise at a scale that fits the corridor.</p></div><div class="g3 g2c">
+  {others.map((f) => (
+    <article class="fc">
+      <figure><img src={`/images/photos/${f.img}-1800.webp`} srcset={`/images/photos/${f.img}-900.webp 900w, /images/photos/${f.img}-1800.webp ${f.w}w`} sizes="(max-width: 760px) 100vw, 60vw" width={f.w} height={f.h} loading="lazy" decoding="async" alt={f.alt} style={f.pos ? `object-position:${f.pos}` : undefined} /></figure>
+      <h3>{f.name}</h3>
+      <p class="ln">{f.line}</p>
+      <p class="mut">{f.text}</p>
+      <a class="ol" href={`/network/${f.slug}`}>Explore {f.name}</a>
+    </article>
+  ))}
+</div></div></section>
