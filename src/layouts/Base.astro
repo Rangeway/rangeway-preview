@@ -38,7 +38,7 @@ const orgJsonLd = {
   telephone: SITE.phone,
   address: {
     "@type": "PostalAddress",
-    streetAddress: SITE.address.street,
+    streetAddress: `${SITE.address.street}, ${SITE.address.suite}`,
     addressLocality: SITE.address.city,
     addressRegion: SITE.address.region,
     postalCode: SITE.address.postal,

@@ -15,7 +15,8 @@ export const SITE = {
   phone: "+16502002423",
   phoneDisplay: "(650) 200-2423",
   address: {
-    street: "2661 Market Street, STE 85787",
+    street: "2661 Market Street",
+    suite: "STE 85787",
     city: "San Francisco",
     region: "CA",
     postal: "94114",
