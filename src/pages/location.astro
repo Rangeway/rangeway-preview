@@ -99,7 +99,7 @@ import { BUILD_ID } from "../lib/build-id";
       gallery.innerHTML = "";
       shownPhotos = "";
       document.title = "Location not found · Current Mile";
-      body.innerHTML = `<div class="loc-none"><h1>Location not found.</h1><p class="mut">This location isn't listed right now.</p><div class="cta"><a class="sm" href="/locations">See all locations</a></div></div>`;
+      body.innerHTML = `<div class="loc-none"><h1>Location Not Found.</h1><p class="mut">This location isn't listed right now.</p><div class="cta"><a class="sm" href="/locations">See All Locations</a></div></div>`;
       return;
     }
     if (siteKey(s) !== key) history.replaceState(null, "", `/location/?site=${encodeURIComponent(siteKey(s))}`);
@@ -133,7 +133,7 @@ import { BUILD_ID } from "../lib/build-id";
 
   if (!key) location.replace("/locations");
   watchSites(render, () => {
-    body.innerHTML = `<div class="loc-none"><h1>Location unavailable.</h1><p class="mut">Locations couldn't be loaded. Check your connection and refresh the page.</p><div class="cta"><a class="sm" href="/locations">See all locations</a></div></div>`;
+    body.innerHTML = `<div class="loc-none"><h1>Location Unavailable.</h1><p class="mut">Locations couldn't be loaded. Check your connection and refresh the page.</p><div class="cta"><a class="sm" href="/locations">See All Locations</a></div></div>`;
   });
   reloadOnNewBuild(root.dataset.build!);
 </script>

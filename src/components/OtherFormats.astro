@@ -43,7 +43,7 @@ const formats: { slug: Slug; name: string; line: string; text: string; img: stri
 const others = formats.filter((f) => f.slug !== current);
 ---
 
-<section class="sec"><div class="w"><div class="ctr"><h2>One standard, three expressions.</h2><p class="mut">Each format delivers the same hospitality promise at a scale that fits the corridor.</p></div><div class="g3 g2c">
+<section class="sec"><div class="w"><div class="ctr"><h2>One Standard, Three Expressions.</h2><p class="mut">Each format delivers the same hospitality promise at a scale that fits the corridor.</p></div><div class="g3 g2c">
   {others.map((f) => (
     <article class="fc">
       <figure><img src={`/images/photos/${f.img}-1800.webp`} srcset={`/images/photos/${f.img}-900.webp 900w, /images/photos/${f.img}-1800.webp ${f.w}w`} sizes="(max-width: 760px) 100vw, 60vw" width={f.w} height={f.h} loading="lazy" decoding="async" alt={f.alt} style={f.pos ? `object-position:${f.pos}` : undefined} /></figure>
