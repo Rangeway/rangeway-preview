@@ -1,0 +1,86 @@
+---
+import { LINKS } from "../config";
+---
+<section class="fn" id="field-notes" aria-labelledby="fn-title">
+  <div class="fn-copy">
+    <p class="fn-eyebrow">Field Notes</p>
+    <h2 id="fn-title">Follow Along as the Network Comes Together.</h2>
+    <p>Company updates and progress reports from Current Mile, sent when there's something worth sharing. <a href={LINKS.fieldNotes}>Read past issues</a>.</p>
+  </div>
+  <form class="fn-form" action={LINKS.fieldNotesSignup} method="post" data-fn-form>
+    <label for="fn-email">Email address</label>
+    <div class="fn-row">
+      <input type="email" name="EMAIL" id="fn-email" required autocomplete="email" placeholder="you@example.com">
+      <button class="sm" type="submit">Subscribe</button>
+    </div>
+    <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="fn-trap">
+    <input type="hidden" name="locale" value="en">
+    <input type="hidden" name="html_type" value="simple">
+    <p class="fn-note" data-fn-status role="status">We'll send a confirmation email first. Unsubscribe anytime.</p>
+  </form>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("[data-fn-form]");
+  if (form) {
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const button = form.querySelector("button")!;
+      const status = form.querySelector("[data-fn-status]")!;
+      button.disabled = true;
+      try {
+        const response = await fetch(form.action, { method: "POST", body: new FormData(form) });
+        const result = await response.json();
+        if (!result || !result.success) throw new Error("not saved");
+        form.querySelector(".fn-row")!.remove();
+        form.querySelector("label")!.remove();
+        status.textContent = "Almost there. Check your inbox for a link to confirm your subscription.";
+        status.classList.add("fn-done");
+      } catch {
+        button.disabled = false;
+        status.textContent = "Your subscription couldn't be saved. Please check the address and try again.";
+      }
+    });
+  }
+</script>
+
+<style>
+  .fn {
+    width: calc(100% - 48px);
+    max-width: 1640px;
+    margin: 128px auto 0;
+    padding: 64px 72px;
+    border-radius: 18px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 56px;
+    align-items: center;
+  }
+  .fn-eyebrow {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sage-text, #505B4D);
+    margin: 0 0 14px;
+  }
+  .fn h2 { font-size: 40px; margin: 0; }
+  .fn-copy p:last-child { margin: 18px 0 0; font-size: 18px; color: var(--mut); max-width: 46ch; }
+  .fn-copy a { text-decoration: underline; text-underline-offset: 3px; }
+  .fn .fn-form { display: block; margin: 0; }
+  .fn-form label { display: block; font-size: 14px; font-weight: 600; margin: 0 0 8px; }
+  .fn-row { display: flex; gap: 10px; align-items: stretch; }
+  .fn-row input { flex: 1; min-width: 0; }
+  .fn-row .sm { min-height: 50px; padding: 0 24px; justify-content: center; border: 0; cursor: pointer; font: inherit; font-weight: 600; }
+  .fn-row .sm:disabled { opacity: 0.6; cursor: default; }
+  .fn-note { margin: 12px 0 0; font-size: 14px; color: var(--mut); }
+  .fn-note.fn-done { font-size: 18px; color: var(--fg); margin: 0; }
+  .fn-trap { position: absolute; left: -5000px; width: 1px; height: 1px; }
+  @media (max-width: 760px) {
+    .fn { width: auto; margin: 76px 12px 0; padding: 36px 24px; border-radius: 14px; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .fn h2 { font-size: 30px; }
+    .fn-row { flex-direction: column; }
+  }
+</style>
