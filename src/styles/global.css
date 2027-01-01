@@ -78,7 +78,7 @@ body{margin:0}
 .D .panel p{margin-top:22px;opacity:.95}
 .D .panel .ol{margin-top:30px;border-color:rgba(245,235,221,.7)}
 .D .panel figure{min-height:600px}
-.D .tm ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:56px}
+.D .tm ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;max-width:calc(75% - 7px);margin:56px auto 0}
 .D .tm figure{aspect-ratio:1/1;border-radius:14px;overflow:hidden}
 .D .tm li h3{font-size:20px;margin-top:18px}
 .D .tm li p{font-size:15px;margin-top:3px;color:var(--mut)}
@@ -148,7 +148,7 @@ body{margin:0}
 .D .r h2 + p{margin-top:20px}
 .D .c3.six{row-gap:44px}
 .D .c2{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:64px;row-gap:44px}
-.D .tm ul.ld{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 64px;margin-top:60px}
+.D .tm ul.ld{display:grid;grid-template-columns:minmax(0,1fr);gap:56px;max-width:820px;margin-top:60px}
 .D .tm .ld li{display:grid;grid-template-columns:176px minmax(0,1fr);gap:28px;align-items:start}
 .D .ld figure{aspect-ratio:1/1;border-radius:14px;overflow:hidden}
 .D .tm .ld li h3{font-size:23px;margin-top:0}
@@ -250,7 +250,8 @@ body{margin:0}
 .D .panel > div{padding:44px 24px 48px}
 .D .panel h2{font-size:28px}
 .D .panel figure{min-height:0;height:320px;order:-1}
-.D .tm ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px;margin-top:36px}
+.D .tm ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px;max-width:none;margin-top:36px}
+.D .tm ul:not(.ld) li:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 7px)}
 .D .tm li h3{font-size:17px;margin-top:12px}
 .D .more{margin-top:34px}
 .D .pt{margin-top:76px;padding:60px 0 64px}
