@@ -26,10 +26,10 @@ export const SITE = {
 };
 
 export const LINKS = {
-  fieldNotes: "https://newsroom.rangeway.co/fieldnotes/",
+  fieldNotes: "https://newsletter.currentmile.com/",
   fieldNotesSignup: "https://fec51b97.sibforms.com/serve/MUIFAHY2SNJDSFzffqpsGmQE5qXFdLnU86kZv-5WivLPaSbI7mr2knog1d5EE2iuKsP65Lj9ycZYUdTauytAxJ3gGH86R8zyH5AOK4wy9nBXM_b3UtTx9OJEGaEpTrUdWUqJu2ymA6aESGsahIuxbz0VpqAq0nGJPYzgPYdgFK8cmxohDs0TtGpZ_-wM-SDa53JCbk0IGP8gKfUCNQ==",
-  newsroom: "https://newsroom.rangeway.co",
-  investorPortal: "https://investors.rangeway.co",
+  newsroom: "https://newsroom.currentmile.com",
+  investorPortal: "https://investors.currentmile.com",
   linkedinJobs: "https://www.linkedin.com/company/currentmile/jobs/",
   bluesky: "https://bsky.app/profile/currentmile.com",
   instagram: "https://instagram.com/CurrentMileEV",
