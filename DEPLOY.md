@@ -1,12 +1,12 @@
-# Deploy & Ops — rangeway-preview (preview.rangeway.co)
+# Deploy & Ops — rangeway-preview (preview.currentmile.com)
 
 A **noindexed staging mirror of `rangeway-pages`**, with a few preview-only location
 callouts that link out to the per-site microsites. Self-hosted on the Hostinger VPS, served
-by Nginx at **https://preview.rangeway.co** from `/var/www/rangeway-preview/` on `72.60.71.39`.
+by Nginx at **https://preview.currentmile.com** from `/var/www/rangeway-preview/` on `72.60.71.39`.
 
 > ⚠️ **Keep this site noindexed.** `public/robots.txt` is `Disallow: /` on purpose, and
 > `SITE.noindex` in `src/config.ts` emits a matching meta tag. Don't change
-> `astro.config.mjs` `site:` away from `preview.rangeway.co` or touch `public/CNAME`
+> `astro.config.mjs` `site:` away from `preview.currentmile.com` or touch `public/CNAME`
 > until production cutover. A production-ready robots file lives at
 > `public/robots.production.txt`. Sitemap is generated at build time for when you open crawlers.
 
@@ -61,7 +61,11 @@ normalize any stale domains, `npm run build`, and push. Rollback: `git reset --h
 
 ## TLS / DNS
 - HTTPS via Let's Encrypt (certbot on the VPS) — auto-renews.
-- DNS at Cloudflare, DNS-only: A record `preview.rangeway.co` → `72.60.71.39`.
+- DNS at Cloudflare, DNS-only: A record `preview.currentmile.com` → `72.60.71.39`.
+- `preview.rangeway.co` was the address until January 1, 2027. Nginx redirects it (301) to the
+  same path on `preview.currentmile.com`; keep its DNS record and certificate.
+- Pages are served with `Cache-Control: no-cache`, so browsers check for a new version on every
+  visit instead of showing an old copy after a deploy.
 
 ## Infra notes
 - Server path: `/var/www/rangeway-preview/`. No CI secrets needed: the publish step uses
