@@ -1,4 +1,4 @@
-const PREVIEW_ORIGIN = "https://preview.rangeway.co";
+const PREVIEW_ORIGIN = "https://preview.currentmile.com";
 const configuredOrigin = process.env.RANGEWAY_SITE_ORIGIN?.replace(/\/$/, "");
 const configuredNoindex = process.env.RANGEWAY_NOINDEX;
 
