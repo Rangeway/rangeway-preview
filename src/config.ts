@@ -31,7 +31,6 @@ export const LINKS = {
   newsroom: "https://newsroom.currentmile.com",
   investorPortal: "https://investors.currentmile.com",
   linkedinJobs: "https://www.linkedin.com/company/currentmile/jobs/",
-  bluesky: "https://bsky.app/profile/currentmile.com",
   instagram: "https://instagram.com/CurrentMileEV",
   linkedin: "https://www.linkedin.com/company/currentmile",
   x: "https://x.com/CurrentMileEV",
